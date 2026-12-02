@@ -423,6 +423,11 @@ Accedi|Inloggen|Sign in
 Registrati|Registreren|Sign up
 Crea account|Account aanmaken|Create account
 Esci|Uitloggen|Sign out
+Email del nuovo utente|E-mail van de nieuwe gebruiker|New user's email
+➕ Crea utente|➕ Gebruiker aanmaken|➕ Create user
+Account creato per|Account aangemaakt voor|Account created for
+password temporanea|tijdelijk wachtwoord|temporary password
+Comunicala all’utente: viene mostrata solo ora e al primo accesso dovrà sceglierne una nuova.|Geef het aan de gebruiker door: het wordt alleen nu getoond en bij de eerste login moet een nieuw wachtwoord worden gekozen.|Give it to the user: it is shown only now and at first login they must choose a new one.
 Cambia password|Wachtwoord wijzigen|Change password
 Imposta una nuova password|Stel een nieuw wachtwoord in|Set a new password
 La tua password è stata reimpostata dall’amministratore: scegline una nuova.|Je wachtwoord is door de beheerder gereset: kies een nieuw wachtwoord.|Your password was reset by the administrator: choose a new one.

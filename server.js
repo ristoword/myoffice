@@ -147,6 +147,17 @@ async function api(req, res, url) {
           return { id: x.id, email: x.email, created: x.created, last: x.last || '', at: d ? d.at : '', rev: d ? d.rev : 0, files: n, admin: isAdmin(x), must: !!x.must };
         }).sort((a, b) => a.email.localeCompare(b.email)) });
       }
+      if (url === '/api/admin/create' && req.method === 'POST') {
+        const { email } = JSON.parse(await body(req, 1024) || '{}');
+        const em = String(email || '').trim().toLowerCase();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em.length > 120) return send(res, 400, { error: 'email' });
+        if (Object.values(users).some(x => x.email === em)) return send(res, 409, { error: 'exists' });
+        const id = crypto.randomBytes(9).toString('hex'), salt = crypto.randomBytes(16).toString('hex');
+        const tmp = crypto.randomBytes(9).toString('base64').replace(/[^A-Za-z0-9]/g, 'x').slice(0, 10) + crypto.randomInt(10, 99);
+        users[id] = { id, email: em, salt, hash: hashPw(tmp, salt), created: new Date().toISOString(), must: true };
+        saveUsers(); fs.mkdirSync(path.join(userDir(id), 'f'), { recursive: true });
+        return send(res, 201, { email: em, temp: tmp });
+      }
       if (url === '/api/admin/reset' && req.method === 'POST') {
         const { id } = JSON.parse(await body(req, 1024) || '{}'), t = users[id];
         if (!t) return send(res, 404, { error: 'notfound' });
