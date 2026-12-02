@@ -1,15 +1,26 @@
 # MyOffice – gestione semplificata dell'ufficio
 
-App web (IT / NL / EN) per la gestione dell'ufficio. I dati restano nel browser dell'utente
-(localStorage + IndexedDB per foto/PDF); backup JSON dalle Impostazioni.
+App web (IT / NL / EN) per la gestione dell'ufficio. Dati per utente sul server (database su volume) con copia locale
+nel browser per l'uso offline; backup JSON dalle Impostazioni.
 
 **Cassetti:** acquisti, bolle ricevute, prezzi di acquisto/listino, spese generiche, spese varie ed eventuali,
 spese personali, guadagno personale a giornata, bolla di accompagnamento, preventivi (dal listino, campi opzionali),
 fatture con numerazione progressiva per anno, liquidazione IVA, IVA in ingresso, IVA da pagare, dipendenti, giornate,
 buste paga IT/NL (detrazioni familiari, bonus, conguaglio, tabelle bianca/verde NL, parametri 2026 modificabili).
 
+**Gestione clienti e documenti:** rubrica clienti/fornitori con storico e autocompilazione nei documenti; catena
+preventivo → bolla → fattura con collegamenti in entrambe le direzioni; note di credito; ritenuta d'acconto, cassa
+previdenziale, bollo e split payment; fattura elettronica in **XML FatturaPA** (scaricabile); fatture ricorrenti;
+scadenzario con incassi (anche parziali) e pagamenti ai fornitori; promemoria (IVA, F24, contratti, scadenze personali);
+magazzino con giacenze e scarico da bolla; ferie/permessi con saldo; logo e colore aziendale sui documenti stampati;
+esportazione CSV/Excel (acquisti, fatture, registri IVA, rubrica…); ricerca globale nei dati; annulla/ripeti
+(ultime 30 operazioni); **accessi condivisi** (collaboratore o commercialista in sola lettura o con modifica) e
+**registro delle modifiche** (chi, cosa, quando).
+
 I calcoli di busta paga e IVA sono stime: non sostituiscono consulente del lavoro / commercialista.
-Le fatture sono PDF stampabili, non XML per lo SDI.
+Il file XML della fattura elettronica **non viene trasmesso allo SDI** dall'app: va caricato sul portale
+«Fatture e Corrispettivi» dell'Agenzia delle Entrate o inviato tramite intermediario/provider; natura IVA, regime
+fiscale, tipo ritenuta (causale A) e cassa (TC22) vanno verificati con il commercialista. Le scadenze fiscali sono indicative.
 
 ## Installazione come app (PWA)
 
@@ -33,3 +44,5 @@ Su Railway basta collegare il repository: usa `npm start` e la variabile `PORT`.
 - Su Railway: crea un **Volume** sul servizio e montalo su `/data` (la variabile `RAILWAY_VOLUME_MOUNT_PATH` viene letta in automatico; in alternativa imposta `DATA_DIR`).
 - `ALLOW_REGISTRATION=0` chiude le nuove registrazioni.
 - `ADMIN_EMAILS` (separate da virgola): chi ha quell'email vede il pannello 🛠 Admin (elenco utenti, ripristino password con password temporanea, eliminazione account). `ADMIN_RESET_PASSWORD`: reimposta la password dell'admin all'avvio (poi rimuovila).
+- Accessi condivisi: dalle Impostazioni il titolare dà accesso (sola lettura o modifica) a un altro account MyOffice; l'altro utente passa ai dati condivisi dal selettore account in alto. Le modifiche salvate sono registrate in `log.json` (ultime 800).
+- Limiti noti: dati su file JSON (un solo processo); in caso di modifiche simultanee vince l'ultimo salvataggio (con avviso); «annulla» non ripristina gli allegati eliminati.

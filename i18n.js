@@ -423,6 +423,235 @@ Accedi|Inloggen|Sign in
 Registrati|Registreren|Sign up
 Crea account|Account aanmaken|Create account
 Esci|Uitloggen|Sign out
+Clienti e fornitori|Klanten en leveranciers|Customers and suppliers
+Magazzino e giacenze|Magazijn en voorraad|Warehouse and stock
+Note di credito|Creditnota's|Credit notes
+Nota di credito|Creditnota|Credit note
+Nuova nota di credito|Nieuwe creditnota|New credit note
+Fatture ricorrenti|Terugkerende facturen|Recurring invoices
+Scadenze|Vervaldata|Deadlines
+Scadenzario e incassi|Betalingsschema en ontvangsten|Payment schedule and collections
+Promemoria e scadenze|Herinneringen en deadlines|Reminders and deadlines
+Cerca nei dati…|Zoeken in de gegevens…|Search your data…
+Annulla ultima operazione (Ctrl+Z)|Laatste actie ongedaan maken (Ctrl+Z)|Undo last action (Ctrl+Z)
+Ripeti (Ctrl+Y)|Opnieuw (Ctrl+Y)|Redo (Ctrl+Y)
+Account|Account|Account
+📒 Il mio account|📒 Mijn account|📒 My account
+Il mio account|Mijn account|My account
+Nessun risultato.|Geen resultaten.|No results.
+(senza titolo)|(zonder titel)|(untitled)
+sola lettura|alleen lezen|read-only
+Sola lettura|Alleen lezen|Read-only
+può modificare|mag bewerken|can edit
+Può modificare|Mag bewerken|Can edit
+Accesso in sola lettura: puoi consultare i dati ma non modificarli.|Alleen-lezentoegang: je kunt de gegevens bekijken maar niet wijzigen.|Read-only access: you can view the data but not change it.
+Accesso in sola lettura: le modifiche non vengono salvate.|Alleen-lezentoegang: wijzigingen worden niet opgeslagen.|Read-only access: changes are not saved.
+Tipo|Type|Type
+Cliente e fornitore|Klant en leverancier|Customer and supplier
+Nome / Ragione sociale|Naam / Bedrijfsnaam|Name / Company name
+P.IVA|BTW-nr|VAT no.
+Codice fiscale|Fiscaal nummer|Tax code
+CAP|Postcode|Postcode
+Comune|Gemeente|Town
+Provincia (sigla)|Provincie (afkorting)|Province (code)
+Paese (sigla, vuoto = IT)|Land (code, leeg = IT)|Country (code, empty = IT)
+Codice destinatario SDI|SDI-ontvangercode|SDI recipient code
+Pagamento abituale|Gebruikelijke betaling|Usual payment terms
+Giorni di pagamento (scadenza)|Betalingstermijn (dagen)|Payment days (due date)
+Storico|Historie|History
+Fatturato (IVA incl.)|Omzet (incl. BTW)|Turnover (incl. VAT)
+Acquisti/spese da lui|Inkopen/uitgaven bij hem|Purchases/expenses from them
+Documento|Document|Document
+Nessun documento emesso.|Geen uitgegeven documenten.|No documents issued.
+Scadenza pagamento|Betalingsvervaldatum|Payment due date
+Collegamenti|Koppelingen|Links
+Bolla|Leveringsbon|Delivery note
+Scarica magazzino|Voorraad afboeken|Deduct from stock
+Magazzino ✓|Magazijn ✓|Warehouse ✓
+XML SDI|XML SDI|XML SDI
+Ricorrente|Terugkerend|Recurring
+Incasso|Ontvangst|Payment received
+Opzioni fiscali|Fiscale opties|Tax options
+Cassa previdenziale % (es. 4)|Pensioenkas % (bijv. 4)|Social security fund % (e.g. 4)
+IVA sulla cassa|BTW over de pensioenkas|VAT on the fund contribution
+Ritenuta d’acconto % (es. 20)|Voorheffing % (bijv. 20)|Withholding tax % (e.g. 20)
+Natura IVA (righe a 0%)|BTW-aard (regels met 0%)|VAT nature (0% lines)
+Riferimento normativo (righe a 0%)|Wettelijke verwijzing (regels met 0%)|Legal reference (0% lines)
+Ritenuta anche sulla cassa|Voorheffing ook over de pensioenkas|Withholding also on the fund contribution
+Scissione dei pagamenti (split payment, art. 17-ter)|Gesplitste betaling (split payment, art. 17-ter)|Split payment (art. 17-ter)
+N1 – escluse art. 15|N1 – uitgesloten art. 15|N1 – excluded, art. 15
+N2.1 – non soggette artt. 7-7septies|N2.1 – niet onderworpen, art. 7-7septies|N2.1 – not subject, arts. 7-7septies
+N2.2 – non soggette, altri casi (es. forfettari)|N2.2 – niet onderworpen, overige gevallen (bijv. forfaitair)|N2.2 – not subject, other cases (e.g. flat-rate regime)
+N3.1 – non imponibili: esportazioni|N3.1 – niet belastbaar: uitvoer|N3.1 – non-taxable: exports
+N3.2 – non imponibili: cessioni intracomunitarie|N3.2 – niet belastbaar: intracommunautaire leveringen|N3.2 – non-taxable: intra-EU supplies
+N3.5 – non imponibili: dichiarazione d’intento|N3.5 – niet belastbaar: intentieverklaring|N3.5 – non-taxable: declaration of intent
+N3.6 – altre non imponibili|N3.6 – overige niet belastbaar|N3.6 – other non-taxable
+N4 – esenti|N4 – vrijgesteld|N4 – exempt
+N5 – regime del margine|N5 – margeregeling|N5 – margin scheme
+N6.9 – inversione contabile (altri casi)|N6.9 – verleggingsregeling (overige gevallen)|N6.9 – reverse charge (other cases)
+N7 – IVA assolta in altro Stato UE|N7 – BTW voldaan in een andere EU-lidstaat|N7 – VAT paid in another EU state
+Modalità rimborso|Wijze van terugbetaling|Refund method
+Cassa|Pensioenkas|Fund contribution
+Ritenuta|Voorheffing|Withholding
+Netto a pagare|Netto te betalen|Net payable
+Frequenza|Frequentie|Frequency
+Prossima emissione|Volgende uitgifte|Next issue
+Mensile|Maandelijks|Monthly
+Trimestrale|Per kwartaal|Quarterly
+Semestrale|Halfjaarlijks|Half-yearly
+Annuale|Jaarlijks|Yearly
+Alla scadenza ti viene ricordato di emettere una nuova fattura con le stesse righe e lo stesso cliente (si apre già compilata, la numerazione resta progressiva).|Bij de vervaldatum word je eraan herinnerd een nieuwe factuur uit te geven met dezelfde regels en dezelfde klant (die opent al ingevuld, de nummering blijft doorlopend).|When due you are reminded to issue a new invoice with the same lines and the same customer (it opens pre-filled, numbering stays sequential).
+Crea|Aanmaken|Create
+Attiva|Actief|Active
+In pausa|Gepauzeerd|Paused
+da emettere|uit te geven|to issue
+Genera fattura|Factuur genereren|Generate invoice
+Per creare una fattura ricorrente apri “Fatture” e premi “↻ Ricorrente” sulla fattura da ripetere.|Om een terugkerende factuur te maken open je “Facturen” en druk je op “↻ Terugkerend” bij de te herhalen factuur.|To create a recurring invoice open “Invoices” and press “↻ Recurring” on the invoice to repeat.
+Nessuna fattura ricorrente.|Geen terugkerende facturen.|No recurring invoices.
+Eliminare la fattura ricorrente?|De terugkerende factuur verwijderen?|Delete the recurring invoice?
+Residuo da incassare:|Nog te ontvangen:|Remaining to collect:
+Importo incassato €|Ontvangen bedrag €|Amount received €
+Registra|Registreren|Record
+Residuo|Restant|Remaining
+Scadenza|Vervaldatum|Due date
+Tutte|Alle|All
+Solo scadute|Alleen verlopen|Overdue only
+Entro 7 giorni|Binnen 7 dagen|Within 7 days
+Entro 30 giorni|Binnen 30 dagen|Within 30 days
+Da incassare (clienti)|Te ontvangen (klanten)|To collect (customers)
+di cui scaduto|waarvan verlopen|of which overdue
+Da pagare (fornitori e spese)|Te betalen (leveranciers en kosten)|To pay (suppliers and expenses)
+Da pagare ai fornitori|Te betalen aan leveranciers|To pay suppliers
+Registra incasso|Ontvangst registreren|Record payment received
+Segna pagato|Markeer als betaald|Mark as paid
+Nessuna fattura da incassare.|Geen facturen te ontvangen.|No invoices to collect.
+Nessun pagamento in sospeso (imposta “Da pagare” negli acquisti/spese).|Geen openstaande betalingen (stel “Te betalen” in bij inkopen/kosten).|No pending payments (set “To pay” in purchases/expenses).
+La scadenza dei fornitori si imposta negli acquisti e nelle spese (campo “Scadenza pagamento”); se vuota si usa la data del documento.|De vervaldatum van leveranciers stel je in bij inkopen en kosten (veld “Betalingsvervaldatum”); indien leeg wordt de documentdatum gebruikt.|Supplier due dates are set in purchases and expenses (field “Payment due date”); if empty the document date is used.
+scaduta|verlopen|overdue
+Prossimi 30 giorni|Komende 30 dagen|Next 30 days
+Prossimi 60 giorni|Komende 60 dagen|Next 60 days
+Prossimi 90 giorni|Komende 90 dagen|Next 90 days
+Prossimo anno|Komend jaar|Next year
+Nuovo promemoria|Nieuwe herinnering|New reminder
+Titolo (es. rinnovo assicurazione)|Titel (bijv. verlenging verzekering)|Title (e.g. insurance renewal)
+Aggiungi|Toevoegen|Add
+Fatto|Klaar|Done
+Nessuna scadenza nel periodo.|Geen deadlines in de periode.|No deadlines in the period.
+Nessuna scadenza nei prossimi 30 giorni.|Geen deadlines in de komende 30 dagen.|No deadlines in the next 30 days.
+Versamento IVA mensile|Maandelijkse btw-betaling|Monthly VAT payment
+IVA 4° trimestre e saldo annuale|BTW 4e kwartaal en jaarsaldo|VAT Q4 and annual balance
+Versamento IVA 1° trimestre|BTW-betaling 1e kwartaal|VAT payment Q1
+Versamento IVA 2° trimestre|BTW-betaling 2e kwartaal|VAT payment Q2
+Versamento IVA 3° trimestre|BTW-betaling 3e kwartaal|VAT payment Q3
+Acconto IVA|BTW-voorschot|VAT advance payment
+F24: ritenute e contributi|F24: inhoudingen en bijdragen|F24: withholdings and contributions
+mese precedente|vorige maand|previous month
+anno precedente|vorig jaar|previous year
+BTW-aangifte (maand)|BTW-aangifte (maand)|VAT return (monthly)
+BTW-aangifte Q1|BTW-aangifte Q1|VAT return Q1
+BTW-aangifte Q2|BTW-aangifte Q2|VAT return Q2
+BTW-aangifte Q3|BTW-aangifte Q3|VAT return Q3
+BTW-aangifte Q4|BTW-aangifte Q4|VAT return Q4
+Aangifte loonheffingen|Aangifte loonheffingen|Payroll tax return
+vorige maand|vorige maand|previous month
+Le scadenze fiscali sono indicative (paese e periodicità IVA si impostano in Impostazioni; i giorni festivi vanno verificati). Si aggiungono incassi/pagamenti, contratti in scadenza, fatture ricorrenti e articoli sotto scorta.|De fiscale deadlines zijn indicatief (land en btw-periodiciteit stel je in bij Instellingen; feestdagen moeten worden gecontroleerd). Daarbij komen ontvangsten/betalingen, aflopende contracten, terugkerende facturen en artikelen onder de minimumvoorraad.|Tax deadlines are indicative (country and VAT frequency are set in Settings; public holidays must be checked). Collections/payments, expiring contracts, recurring invoices and low-stock items are added.
+Giacenza|Voorraad|Stock
+Scorta minima|Minimumvoorraad|Minimum stock
+Carico|Inslag|Stock in
+Scarico|Uitslag|Stock out
+Movimenti|Mutaties|Movements
+sotto scorta|onder het minimum|low stock
+Nuovo articolo|Nieuw artikel|New item
+Articolo di magazzino|Magazijnartikel|Warehouse item
+Giacenza iniziale|Beginvoorraad|Opening stock
+Scorta minima (avviso)|Minimumvoorraad (waarschuwing)|Minimum stock (alert)
+Quantità|Hoeveelheid|Quantity
+Nota|Opmerking|Note
+Nessun articolo.|Geen artikelen.|No items.
+Eliminare l’articolo e i suoi movimenti?|Het artikel en de bijbehorende mutaties verwijderen?|Delete the item and its movements?
+Gli scarichi si registrano a mano oppure dal pulsante “Scarica magazzino” su una bolla di accompagnamento (le righe si abbinano per nome o codice articolo). Il carico si registra a mano.|Uitslagen registreer je handmatig of met de knop “Voorraad afboeken” op een vrachtbrief (de regels worden gekoppeld op naam of artikelcode). Inslag registreer je handmatig.|Stock-outs are recorded manually or with the “Deduct from stock” button on a delivery note (lines are matched by item name or code). Stock-in is recorded manually.
+Magazzino già scaricato per questo documento.|Voorraad is voor dit document al afgeboekt.|Stock has already been deducted for this document.
+Nessuna riga corrisponde ad articoli di magazzino.|Geen enkele regel komt overeen met magazijnartikelen.|No line matches a warehouse item.
+Non in magazzino (ignorate):|Niet in magazijn (genegeerd):|Not in stock (ignored):
+Scaricare dal magazzino:|Uit het magazijn afboeken:|Deduct from stock:
+Ferie godute|Opgenomen vakantie|Holiday taken
+Ferie residue|Resterende vakantie|Holiday remaining
+Permessi / ROL residui|Resterend verlof / ROL|Remaining leave / ROL
+Scadenza contratto (per il promemoria)|Einddatum contract (voor de herinnering)|Contract end date (for the reminder)
+Ferie residue anno precedente (gg)|Resterende vakantie vorig jaar (dagen)|Holiday left from previous year (days)
+Permessi / ROL annui (ore)|Verlof / ROL per jaar (uren)|Leave / ROL per year (hours)
+Paese (IT / NL)|Land (IT / NL)|Country (IT / NL)
+Regime fiscale (fattura elettronica)|Fiscaal regime (elektronische factuur)|Tax regime (e-invoice)
+RF01 – Ordinario|RF01 – Gewoon|RF01 – Ordinary
+RF19 – Forfettario|RF19 – Forfaitair|RF19 – Flat-rate
+RF02 – Contribuenti minimi|RF02 – Minimale belastingplichtigen|RF02 – Minimum taxpayers
+RF04 – Agricoltura|RF04 – Landbouw|RF04 – Agriculture
+RF18 – Altro|RF18 – Overig|RF18 – Other
+Colore sui documenti stampati|Kleur op afgedrukte documenten|Colour on printed documents
+Logo sui documenti stampati|Logo op afgedrukte documenten|Logo on printed documents
+Nessun logo.|Geen logo.|No logo.
+Rimuovi logo|Logo verwijderen|Remove logo
+Carica logo|Logo uploaden|Upload logo
+Il logo e il colore scelto sopra compaiono su fatture, preventivi, bolle, note di credito e planning stampati.|Het logo en de hierboven gekozen kleur verschijnen op afgedrukte facturen, offertes, vrachtbrieven, creditnota's en planningen.|The logo and the colour chosen above appear on printed invoices, quotes, delivery notes, credit notes and plannings.
+Esporta per il commercialista (CSV / Excel)|Exporteren voor de boekhouder (CSV / Excel)|Export for the accountant (CSV / Excel)
+Fatture emesse|Uitgegeven facturen|Issued invoices
+Registro IVA vendite (anno)|BTW-verkoopregister (jaar)|VAT sales register (year)
+Registro IVA acquisti (anno)|BTW-inkoopregister (jaar)|VAT purchase register (year)
+File CSV con separatore “;”, apribile direttamente in Excel.|CSV-bestanden met scheidingsteken “;”, direct te openen in Excel.|CSV files with “;” separator, directly openable in Excel.
+Accessi condivisi|Gedeelde toegang|Shared access
+Dai accesso ai tuoi dati a un collaboratore o al commercialista (deve avere un account MyOffice con quella email). “Sola lettura” = può solo consultare.|Geef een medewerker of de boekhouder toegang tot je gegevens (met een MyOffice-account op dat e-mailadres). “Alleen lezen” = kan alleen raadplegen.|Give a colleague or the accountant access to your data (they need a MyOffice account with that email). “Read-only” = can only view.
+Revoca|Intrekken|Revoke
+Email della persona|E-mailadres van de persoon|Person’s email
+Nessun accesso condiviso.|Geen gedeelde toegang.|No shared access.
+Email non valida.|Ongeldig e-mailadres.|Invalid email.
+Registro delle modifiche|Wijzigingslogboek|Change log
+Mostra le ultime modifiche (chi e quando)|Toon de laatste wijzigingen (wie en wanneer)|Show the latest changes (who and when)
+Quando|Wanneer|When
+Chi|Wie|Who
+Cosa|Wat|What
+aggiunto|toegevoegd|added
+eliminato|verwijderd|deleted
+modificato|gewijzigd|changed
+giorni|dagen|days
+Nessuna modifica registrata.|Geen wijzigingen geregistreerd.|No changes recorded.
+Il registro conserva le ultime modifiche salvate (chi, quando, quale cassetto e voce).|Het logboek bewaart de laatst opgeslagen wijzigingen (wie, wanneer, welke lade en welk item).|The log keeps the latest saved changes (who, when, which drawer and item).
+Impostazioni azienda|Bedrijfsinstellingen|Company settings
+Parametri fiscali|Fiscale parameters|Tax parameters
+Parametri|Parameters|Parameters
+Versamenti IVA|BTW-betalingen|VAT payments
+Dipendenti|Werknemers|Employees
+Fattura elettronica|Elektronische factuur|E-invoice
+Movimenti di magazzino|Magazijnmutaties|Warehouse movements
+Documenti|Documenten|Documents
+IVA a debito (fatture emesse al netto delle note di credito)|Verschuldigde btw (uitgegeven facturen na aftrek van creditnota's)|Output VAT (issued invoices net of credit notes)
+IVA sulle fatture emesse (al netto delle note di credito)|Btw op uitgegeven facturen (na aftrek van creditnota's)|VAT on issued invoices (net of credit notes)
+IVA in split payment (versata dalla PA, non da te)|Btw bij split payment (afgedragen door de overheid, niet door jou)|VAT under split payment (paid by the public body, not by you)
+CSV registro|CSV-register|CSV register
+Fattura elettronica non generabile. Completa:|Elektronische factuur kan niet worden gegenereerd. Vul aan:|E-invoice cannot be generated. Please complete:
+Impostazioni: ragione sociale dell’azienda|Instellingen: bedrijfsnaam|Settings: company name
+Impostazioni: P.IVA dell’azienda|Instellingen: btw-nummer van het bedrijf|Settings: company VAT number
+Impostazioni: indirizzo, CAP e comune dell’azienda|Instellingen: adres, postcode en gemeente van het bedrijf|Settings: company address, postcode and town
+Impostazioni: provincia (sigla) dell’azienda|Instellingen: provincie (afkorting) van het bedrijf|Settings: company province (code)
+Cliente non in rubrica: scegli il cliente da “Clienti e fornitori” (con P.IVA o codice fiscale, indirizzo, CAP, comune)|Klant niet in het adresboek: kies de klant uit “Klanten en leveranciers” (met btw-nummer of fiscaal nummer, adres, postcode, gemeente)|Customer not in the address book: pick the customer from “Customers and suppliers” (with VAT number or tax code, address, postcode, town)
+Cliente: serve P.IVA o codice fiscale|Klant: btw-nummer of fiscaal nummer vereist|Customer: VAT number or tax code required
+Cliente: indirizzo, CAP e comune|Klant: adres, postcode en gemeente|Customer: address, postcode and town
+Cliente: provincia (sigla)|Klant: provincie (afkorting)|Customer: province (code)
+Nessuna riga nel documento|Geen regels in het document|No lines in the document
+Righe a IVA 0%: scegli la “Natura IVA”|Regels met 0% btw: kies de “BTW-aard”|0% VAT lines: choose the “VAT nature”
+Ritenuta: dati azienda incompleti|Voorheffing: bedrijfsgegevens onvolledig|Withholding: incomplete company data
+File XML generato|XML-bestand gegenereerd|XML file generated
+L’app NON lo trasmette: caricalo sul portale “Fatture e Corrispettivi” dell’Agenzia delle Entrate, oppure invialo tramite il tuo intermediario/commercialista o un provider SDI.|De app verzendt het NIET: upload het op het portaal “Fatture e Corrispettivi” van de Agenzia delle Entrate, of verstuur het via je tussenpersoon/boekhouder of een SDI-provider.|The app does NOT transmit it: upload it to the “Fatture e Corrispettivi” portal of the Agenzia delle Entrate, or send it through your intermediary/accountant or an SDI provider.
+Controlla con il commercialista natura IVA, regime fiscale, tipo ritenuta (qui: causale A) e cassa (qui: TC22 INPS).|Controleer met de boekhouder de BTW-aard, het fiscaal regime, het type voorheffing (hier: causale A) en de pensioenkas (hier: TC22 INPS).|Check with the accountant the VAT nature, tax regime, withholding type (here: reason A) and fund (here: TC22 INPS).
+NOTA DI CREDITO|CREDITNOTA|CREDIT NOTE
+TOTALE DOCUMENTO|TOTAAL DOCUMENT|DOCUMENT TOTAL
+NETTO A PAGARE|NETTO TE BETALEN|NET PAYABLE
+NETTO DA ACCREDITARE|NETTO TE CREDITEREN|NET TO BE CREDITED
+IVA a carico del cliente (split payment)|Btw ten laste van de klant (split payment)|VAT borne by the customer (split payment)
+Operazione soggetta a scissione dei pagamenti (art. 17-ter DPR 633/72).|Transactie onderworpen aan gesplitste betaling (art. 17-ter DPR 633/72).|Transaction subject to split payment (art. 17-ter DPR 633/72).
+Riferimento:|Referentie:|Reference:
+Accesso negato.|Toegang geweigerd.|Access denied.
+Spesa varia|Diverse kosten|Miscellaneous expense
+Tipo di documento|Soort document|Document type
 Email del nuovo utente|E-mail van de nieuwe gebruiker|New user's email
 ➕ Crea utente|➕ Gebruiker aanmaken|➕ Create user
 Account creato per|Account aangemaakt voor|Account created for
@@ -574,6 +803,35 @@ const RULES=[
  [/Loonheffing – witte tabel \(con heffingskortingen\)/g,{nl:'Loonheffing – witte tabel (met heffingskortingen)',en:'Payroll tax – white table (with tax credits)'}],
  [/Loonheffing – groene tabel \(senza kortingen\)/g,{nl:'Loonheffing – groene tabel (zonder kortingen)',en:'Payroll tax – green table (no tax credits)'}],
  [/Contratto: (.*?) – livello (.*?) – /g,{nl:'Contract: $1 – niveau $2 – ',en:'Contract: $1 – level $2 – '}],
+ [/Origine: /g,{nl:'Bron: ',en:'Source: '}],
+ [/ – storico/g,{nl:' – historie',en:' – history'}],
+ [/Planning preventivo: (\d+)/g,{nl:'Planning offerte: $1',en:'Quote planning: $1'}],
+ [/Acquisti: (\d+) · Bolle ricevute: (\d+) · Spese: (\d+)/g,{nl:'Inkopen: $1 · Ontvangen leveringsbonnen: $2 · Kosten: $3',en:'Purchases: $1 · Received delivery notes: $2 · Expenses: $3'}],
+ [/Numerazione progressiva anno per anno \(es\. 1\/(\d+)\)\. I documenti emessi non si cancellano: si annullano\./g,{nl:'Doorlopende nummering per jaar (bijv. 1/$1). Uitgegeven documenten worden niet verwijderd: ze worden geannuleerd.',en:'Sequential numbering year by year (e.g. 1/$1). Issued documents are not deleted: they are cancelled.'}],
+ [/Registra incasso – fattura /g,{nl:'Ontvangst registreren – factuur ',en:'Record payment – invoice '}],
+ [/Rendi ricorrente – fattura /g,{nl:'Terugkerend maken – factuur ',en:'Make recurring – invoice '}],
+ [/Fattura ricorrente – /g,{nl:'Terugkerende factuur – ',en:'Recurring invoice – '}],
+ [/Carico – /g,{nl:'Inslag – ',en:'Stock in – '}],
+ [/Scarico – /g,{nl:'Uitslag – ',en:'Stock out – '}],
+ [/Movimenti – /g,{nl:'Mutaties – ',en:'Movements – '}],
+ [/scaduta da (\d+) gg/g,{nl:'verlopen sinds $1 d',en:'overdue by $1 d'}],
+ [/tra (\d+) gg/g,{nl:'over $1 d',en:'in $1 d'}],
+ [/Scadenza contratto: /g,{nl:'Einde contract: ',en:'Contract expiry: '}],
+ [/Incasso: /g,{nl:'Ontvangst: ',en:'Collection: '}],
+ [/Pagamento: /g,{nl:'Betaling: ',en:'Payment: '}],
+ [/Fattura ricorrente: /g,{nl:'Terugkerende factuur: ',en:'Recurring invoice: '}],
+ [/Sotto scorta: /g,{nl:'Onder minimumvoorraad: ',en:'Low stock: '}],
+ [/Ferie (\d+): spettanti \(\+ residue\)/g,{nl:'Vakantie $1: recht (+ restant)',en:'Holiday $1: entitled (+ carried over)'}],
+ [/Ferie (\d+): spettanti/g,{nl:'Vakantie $1: recht',en:'Holiday $1: entitled'}],
+ [/Cassa previdenziale (\d+(?:\.\d+)?)%/g,{nl:'Pensioenkas $1%',en:'Social security fund $1%'}],
+ [/Ritenuta d’acconto (\d+(?:\.\d+)?)%/g,{nl:'Voorheffing $1%',en:'Withholding tax $1%'}],
+ [/Revocare l’accesso a (.*?)\?/g,{nl:'Toegang van $1 intrekken?',en:'Revoke access for $1?'}],
+ [/Il documento di origine \((.*?)\) ha già scaricato il magazzino\. Scaricare di nuovo\?/g,{nl:'Het brondocument ($1) heeft de voorraad al afgeboekt. Opnieuw afboeken?',en:'The source document ($1) has already deducted the stock. Deduct again?'}],
+ [/… e altre (\d+)/g,{nl:'… en nog $1',en:'… and $1 more'}],
+ [/ · Scadenza: /g,{nl:' · Vervaldatum: ',en:' · Due: '}],
+ [/Operazioni a IVA 0% \/ esenti/g,{nl:'Handelingen met 0% btw / vrijgesteld',en:'0% VAT / exempt operations'}],
+ [/ – natura /g,{nl:' – aard ',en:' – nature '}],
+ [/Rif\.: /g,{nl:'Ref.: ',en:'Ref.: '}],
 ];
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 const keys=[...D.keys()].sort((a,b)=>b.length-a.length);

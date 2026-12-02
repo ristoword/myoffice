@@ -88,6 +88,41 @@ function newSession(req, res, uid, code, payload) {
   send(res, code, payload, { 'Set-Cookie': sessionCookie(req, token, SESSION_MS / 1000) });
 }
 
+/* ---------- accessi condivisi e registro modifiche ---------- */
+function target(u, req) {
+  const o = new URLSearchParams(req.url.split('?')[1] || '').get('o');
+  if (!o || o === u.id) return { id: u.id, owner: u, role: 'own' };
+  const ow = users[o]; if (!ow) return null;
+  const sh = (ow.shares || []).find(x => x.email === u.email); if (!sh) return null;
+  return { id: ow.id, owner: ow, role: sh.role === 'edit' ? 'edit' : 'read' };
+}
+function lbl(r) {
+  if (r.prog && r.anno) return r.prog + '/' + r.anno + (r.dest ? ' ' + r.dest : '');
+  return String(r.descr || r.nome || r.fornitore || r.art || r.voce || r.cliente || r.dest || r.titolo || r.id || '').slice(0, 60);
+}
+function diffDb(a, b) {
+  const out = []; a = a || {};
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const x = a[k], y = b[k];
+    if (JSON.stringify(x) === JSON.stringify(y)) continue;
+    if (Array.isArray(y) || Array.isArray(x)) {
+      const mx = new Map((x || []).filter(r => r && r.id).map(r => [r.id, r])), my = new Map((y || []).filter(r => r && r.id).map(r => [r.id, r]));
+      for (const [id, r] of my) { if (!mx.has(id)) out.push({ k, op: '+', l: lbl(r) }); else if (JSON.stringify(mx.get(id)) !== JSON.stringify(r)) out.push({ k, op: '~', l: lbl(r) }); }
+      for (const [id, r] of mx) if (!my.has(id)) out.push({ k, op: '-', l: lbl(r) });
+    } else if (k === 'giornate') {
+      const n = Object.keys(y || {}).length - Object.keys(x || {}).length;
+      out.push({ k, op: '~', l: n ? (n > 0 ? '+' : '') + n + ' giorni' : '' });
+    } else out.push({ k, op: '~', l: '' });
+  }
+  return out;
+}
+function logChange(id, by, before, after) {
+  const ch = diffDb(before, after); if (!ch.length) return;
+  const f = path.join(userDir(id), 'log.json'), L = readJSON(f, []);
+  L.push({ at: new Date().toISOString(), by, ch: ch.slice(0, 30), more: Math.max(0, ch.length - 30) });
+  atomic(f, JSON.stringify(L.slice(-800)));
+}
+
 /* ---------- API ---------- */
 async function api(req, res, url) {
   if (req.method !== 'GET' && req.headers['x-requested-with'] !== 'myoffice') return send(res, 403, { error: 'forbidden' });
@@ -122,11 +157,36 @@ async function api(req, res, url) {
     }
     const u = authUser(req);
     if (!u) return send(res, 401, { error: 'auth' });
-    const dbf = path.join(userDir(u.id), 'db.json');
+    const T = target(u, req);
+    if (!T) return send(res, 403, { error: 'forbidden' });
+    const dbf = path.join(userDir(T.id), 'db.json');
+
+    if (url === '/api/shares' && req.method === 'GET') {
+      return send(res, 200, { mine: u.shares || [] });
+    }
+    if (url === '/api/shares' && req.method === 'POST') {
+      const { email, role } = JSON.parse(await body(req, 1024) || '{}');
+      const em = String(email || '').trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em === u.email) return send(res, 400, { error: 'email' });
+      u.shares = (u.shares || []).filter(x => x.email !== em);
+      if (u.shares.length >= 20) return send(res, 400, { error: 'quota' });
+      u.shares.push({ email: em, role: role === 'edit' ? 'edit' : 'read' }); saveUsers();
+      return send(res, 200, { mine: u.shares });
+    }
+    if (url === '/api/shares/remove' && req.method === 'POST') {
+      const { email } = JSON.parse(await body(req, 1024) || '{}');
+      u.shares = (u.shares || []).filter(x => x.email !== String(email || '').toLowerCase()); saveUsers();
+      return send(res, 200, { mine: u.shares });
+    }
+    if (url === '/api/log' && req.method === 'GET') {
+      if (T.role !== 'own') return send(res, 403, { error: 'forbidden' });
+      return send(res, 200, { log: readJSON(path.join(userDir(T.id), 'log.json'), []).slice(-300).reverse() });
+    }
 
     if (url === '/api/db' && req.method === 'GET') {
       const d = readJSON(dbf, null);
-      return send(res, 200, { user: { email: u.email }, rev: d ? d.rev : 0, db: d ? d.db : null, admin: isAdmin(u), must: !!u.must });
+      const withMe = T.role === 'own' ? Object.values(users).filter(o => (o.shares || []).some(x => x.email === u.email)).map(o => ({ id: o.id, email: o.email, role: o.shares.find(x => x.email === u.email).role })) : undefined;
+      return send(res, 200, { user: { email: u.email }, rev: d ? d.rev : 0, db: d ? d.db : null, admin: isAdmin(u), must: !!u.must, role: T.role, owner: T.owner.email, withMe });
     }
     if (url === '/api/password' && req.method === 'POST') {
       const { old, pw } = JSON.parse(await body(req, 4096) || '{}');
@@ -176,17 +236,20 @@ async function api(req, res, url) {
       return send(res, 404, { error: 'notfound' });
     }
     if (url === '/api/db' && req.method === 'PUT') {
+      if (T.role === 'read') return send(res, 403, { error: 'readonly' });
       const j = JSON.parse(await body(req, MAX_DB));
       const cur = readJSON(dbf, null), rev = cur ? cur.rev : 0;
       if (!j || typeof j.db !== 'object' || j.db === null || Array.isArray(j.db)) return send(res, 400, { error: 'bad' });
       if (j.rev !== rev) return send(res, 409, { error: 'conflict', rev });
-      fs.mkdirSync(userDir(u.id), { recursive: true });
+      fs.mkdirSync(userDir(T.id), { recursive: true });
+      try { logChange(T.id, u.email, cur ? cur.db : null, j.db); } catch {}
       atomic(dbf, JSON.stringify({ rev: rev + 1, at: new Date().toISOString(), db: j.db }));
       return send(res, 200, { rev: rev + 1 });
     }
     const m = url.match(/^\/api\/f\/([a-z0-9]{3,40})$/);
     if (m) {
-      const dir = path.join(userDir(u.id), 'f'), f = path.join(dir, m[1] + '.json');
+      const dir = path.join(userDir(T.id), 'f'), f = path.join(dir, m[1] + '.json');
+      if (req.method !== 'GET' && T.role === 'read') return send(res, 403, { error: 'readonly' });
       if (req.method === 'GET') {
         if (!fs.existsSync(f)) return send(res, 404, { error: 'nofile' });
         res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
