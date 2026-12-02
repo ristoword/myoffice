@@ -26,3 +26,9 @@ npm start      # http://localhost:3000  (nessuna dipendenza, Node >= 20)
 ```
 
 Su Railway basta collegare il repository: usa `npm start` e la variabile `PORT`.
+
+
+## Account e database (server)
+- Registrazione/accesso con email + password (scrypt, sessione in cookie HttpOnly). I dati di ogni utente (JSON + allegati) sono salvati su disco in `DATA_DIR`.
+- Su Railway: crea un **Volume** sul servizio e montalo su `/data` (la variabile `RAILWAY_VOLUME_MOUNT_PATH` viene letta in automatico; in alternativa imposta `DATA_DIR`).
+- `ALLOW_REGISTRATION=0` chiude le nuove registrazioni.

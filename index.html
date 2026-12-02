@@ -80,10 +80,75 @@ dialog{border:1px solid var(--br);border-radius:18px;padding:22px;width:min(940p
 </head>
 <body>
 <aside id="nav"></aside>
-<div class="wrap"><header class="top"><button id="burger" aria-label="Menu">☰</button><input id="gs" placeholder="Cerca nei cassetti…"><div class="sp"></div><button id="install" class="g" type="button">⬇ Installa app</button><div class="lang" id="lang"></div></header><main id="main"></main></div>
+<div class="wrap"><header class="top"><button id="burger" aria-label="Menu">☰</button><input id="gs" placeholder="Cerca nei cassetti…"><div class="sp"></div><span id="sync" class="mu" style="font-size:12px"></span><span id="usr" class="mu" style="font-size:12px"></span><button id="out" class="g" type="button" style="display:none">Esci</button><button id="install" class="g" type="button">⬇ Installa app</button><div class="lang" id="lang"></div></header><main id="main"></main></div>
 <dialog id="dlg"></dialog>
 <script src="i18n.js"></script>
+<style>
+#auth{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#0f172a,#1e3a8a 60%,#2563eb)}
+#auth .box{width:100%;max-width:380px;background:var(--card,#fff);color:var(--tx,#0f172a);border-radius:18px;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#auth h1{margin:0 0 4px;font-size:24px}#auth .sub{color:var(--mu,#64748b);margin:0 0 16px;font-size:14px}
+#auth .tabs{display:flex;gap:6px;margin-bottom:14px}#auth .tabs button{flex:1;background:transparent;color:var(--pr,#2563eb);border:1px solid var(--br,#cbd5e1);box-shadow:none}#auth .tabs button.on{background:var(--pr,#2563eb);color:#fff}
+#auth label{display:block;margin:10px 0 4px;font-size:13px}#auth input{width:100%}#auth .go{width:100%;margin-top:16px}
+#auth .err{color:#dc2626;font-size:13px;min-height:18px;margin-top:10px}#auth .lg{text-align:center;margin-top:14px;font-size:13px}#auth .lg a{cursor:pointer;margin:0 6px;color:var(--pr,#2563eb)}
+</style>
 <script>
+/* ============ accesso e sincronizzazione (account + database sul server) ============ */
+(()=>{
+const L=localStorage,H={'X-Requested-With':'myoffice','Content-Type':'application/json'};
+const api=(m,u,b,o)=>fetch(u,Object.assign({method:m,headers:H,credentials:'same-origin',body:b===undefined?undefined:JSON.stringify(b)},o||{}));
+window.API={rev:0,user:'',api};
+const ERR={credentials:'Email o password errate.',email:'Email non valida.',password:'La password deve avere almeno 8 caratteri.',exists:'Esiste già un account con questa email.',toomany:'Troppi tentativi: riprova più tardi.',closed:'Le registrazioni sono chiuse.',bad:'Richiesta non valida.'};
+function clearLocal(){['myoffice','myoffice-dirty','myoffice-rev','myoffice-user'].forEach(k=>L.removeItem(k));try{indexedDB.deleteDatabase('myoffice-files')}catch(e){}}
+function start(j){const s=document.createElement('script');s.text=document.getElementById('app').textContent;document.body.appendChild(s)}
+function ids(o,out){if(Array.isArray(o))o.forEach(x=>ids(x,out));else if(o&&typeof o==='object'){if(typeof o.fileId==='string')out.add(o.fileId);for(const k in o)ids(o[k],out)}return out}
+async function oldFiles(db){const out=[];try{const d=await new Promise((res,rej)=>{const r=indexedDB.open('myoffice-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej()});
+ for(const id of ids(db,new Set())){const v=await new Promise(r=>{const q=d.transaction('f').objectStore('f').get(id);q.onsuccess=()=>r(q.result);q.onerror=()=>r()});if(v)out.push([id,v])}}catch(e){}return out}
+async function boot(j){
+ const prev=L.getItem('myoffice-user'),em=j.user.email;let keep=false;
+ if(prev&&prev!==em)clearLocal();
+ const legacy=!L.getItem('myoffice-user')&&L.getItem('myoffice');
+ if(j.db===null){
+  if(legacy&&confirm('Su questo dispositivo ci sono già dei dati. Vuoi importarli nel tuo account?')){
+   const db=JSON.parse(legacy),r=await api('PUT','/api/db',{rev:0,db});if(!r.ok){alert('Importazione non riuscita.');return}
+   j.rev=(await r.json()).rev;for(const[id,v]of await oldFiles(db))await api('PUT','/api/f/'+id,v)
+  }else L.removeItem('myoffice')
+ }else{
+  const dirty=L.getItem('myoffice-dirty')==='1'&&prev===em;
+  if(dirty&&+L.getItem('myoffice-rev')!==j.rev&&!confirm('Hai modifiche fatte offline che non sono state sincronizzate. Usare i dati del server (le modifiche offline andranno perse)?'))keep=true;
+  else if(dirty&&+L.getItem('myoffice-rev')===j.rev)keep=true;
+  if(!keep){L.setItem('myoffice',JSON.stringify(j.db));L.removeItem('myoffice-dirty')}
+ }
+ L.setItem('myoffice-user',em);L.setItem('myoffice-rev',j.rev);API.rev=j.rev;API.user=em;API.keep=keep;
+ const u=document.getElementById('usr');u.textContent=em;const o=document.getElementById('out');o.style.display='';
+ o.onclick=async()=>{try{if(window.MYFLUSH)await window.MYFLUSH()}catch(e){}await api('POST','/api/logout',{});clearLocal();location.reload()};
+ start()
+}
+function ui(){
+ const d=document.createElement('div');d.id='auth';let mode='login';
+ d.innerHTML='<div class="box"><h1>📒 MyOffice</h1><p class="sub">Gestione ufficio</p><div class="tabs"><button type="button" data-m="login" class="on">Accedi</button><button type="button" data-m="reg">Registrati</button></div><form><label>Email</label><input name="e" type="email" autocomplete="username" required><label>Password</label><input name="p" type="password" autocomplete="current-password" minlength="8" required><div class="err"></div><button class="go">Accedi</button></form><div class="lg"><a data-l="it">IT</a>·<a data-l="nl">NL</a>·<a data-l="en">EN</a></div></div>';
+ document.body.appendChild(d);
+ const f=d.querySelector('form'),er=d.querySelector('.err'),go=d.querySelector('.go');
+ d.querySelectorAll('.lg a').forEach(a=>a.onclick=()=>window.setLang&&setLang(a.dataset.l));
+ d.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;d.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));go.textContent=mode==='login'?'Accedi':'Crea account';f.p.autocomplete=mode==='login'?'current-password':'new-password';er.textContent=''});
+ f.onsubmit=async e=>{e.preventDefault();er.textContent='';go.disabled=true;
+  try{const r=await api('POST',mode==='login'?'/api/login':'/api/register',{email:f.e.value,password:f.p.value}),j=await r.json();
+   if(!r.ok){er.textContent=ERR[j.error]||'Errore, riprova.';go.disabled=false;return}
+   const r2=await api('GET','/api/db');d.remove();await boot(await r2.json())}
+  catch(x){er.textContent='Server non raggiungibile.';go.disabled=false}}
+}
+(async()=>{
+ try{const r=await api('GET','/api/db');
+  if(r.status===401){ui();return}
+  if(!r.ok)throw 0;
+  await boot(await r.json())
+ }catch(e){
+  if(L.getItem('myoffice-user')&&L.getItem('myoffice')){API.user=L.getItem('myoffice-user');API.rev=+L.getItem('myoffice-rev')||0;API.offline=true;document.getElementById('usr').textContent=API.user;start()}
+  else ui()
+ }
+})();
+})();
+</script>
+<script type="text/plain" id="app">
 /* ============ utilità ============ */
 const $=(s,e=document)=>e.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -102,13 +167,31 @@ const DEF=()=>({azienda:{nome:'',piva:'',cf:'',indirizzo:'',iban:'',email:'',tel
  nl1:35.75,nl1Max:38883,nl2:37.56,nl2Max:78426,nl3:49.5,ahk:3115,ahkStart:29736,ahkAbate:6.398,ak1:8.324,ak1Max:11965,ak2:31.009,ak2Max:25845,ak2base:996,akMax:5685,akStart:45592,akAbate:6.51,iack:3032,iackStart:6239,iackPct:11.45,vakantiegeld:8,zvw:6.10,awfLow:2.74,awfHigh:7.74,aof:6.27,wko:0.50,whk:1.52,bollo:2,bolloSoglia:77.47}});
 let DB;try{DB=JSON.parse(localStorage.getItem('myoffice'))||DEF()}catch{DB=DEF()}
 {const d=DEF();for(const k in d){if(DB[k]===undefined)DB[k]=d[k]}DB.params=Object.assign(d.params,DB.params);if((DB.pv||1)<3){Object.assign(DB.params,d.params);DB.pv=3}DB.azienda=Object.assign(d.azienda,DB.azienda)}
-const save=()=>localStorage.setItem('myoffice',JSON.stringify(DB));
+/* salvataggio: copia locale + sincronizzazione con il database sul server */
+const syncMsg=t=>{const e=$('#sync');if(e)e.textContent=t};
+let _t,_busy=false,_ver=0;
+async function push(){
+ if(_busy||API.offline&&!navigator.onLine)return;_busy=true;const v=_ver;
+ try{const r=await API.api('PUT','/api/db',{rev:API.rev,db:DB},{keepalive:JSON.stringify(DB).length<60000});
+  if(r.status===409){localStorage.removeItem('myoffice-dirty');alert('I dati sono stati modificati da un altro dispositivo: ricarico la versione aggiornata.');location.reload();return}
+  if(r.status===401){location.reload();return}
+  if(!r.ok)throw 0;
+  const j=await r.json();API.rev=j.rev;localStorage.setItem('myoffice-rev',j.rev);
+  if(v===_ver){localStorage.removeItem('myoffice-dirty');syncMsg('☁ Sincronizzato')}else{_busy=false;return push()}
+ }catch(e){syncMsg('⚠ Offline – salvato sul dispositivo');clearTimeout(_t);_t=setTimeout(flush,20000)}
+ _busy=false}
+const flush=()=>{clearTimeout(_t);return localStorage.getItem('myoffice-dirty')==='1'?push():Promise.resolve()};
+window.MYFLUSH=flush;
+const save=()=>{localStorage.setItem('myoffice',JSON.stringify(DB));localStorage.setItem('myoffice-dirty','1');_ver++;syncMsg('⏳ Salvataggio…');clearTimeout(_t);_t=setTimeout(flush,700)};
+window.addEventListener('online',()=>flush());
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+window.addEventListener('pagehide',()=>flush());
+if(localStorage.getItem('myoffice-dirty')==='1')flush();else syncMsg('☁ Sincronizzato');
 
-/* file allegati in IndexedDB */
-let _idb;const idb=()=>_idb||(_idb=new Promise((res,rej)=>{const r=indexedDB.open('myoffice-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
-const fput=async(id,v)=>{const d=await idb();return new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,id);t.oncomplete=r})};
-const fget=async id=>{const d=await idb();return new Promise(r=>{const q=d.transaction('f').objectStore('f').get(id);q.onsuccess=()=>r(q.result)})};
-const fdel=async id=>{const d=await idb();d.transaction('f','readwrite').objectStore('f').delete(id)};
+/* allegati: salvati sul server nell'account dell'utente */
+const fput=async(id,v)=>{const r=await API.api('PUT','/api/f/'+id,v);if(!r.ok){alert(r.status===413?'File troppo grande o limite raggiunto.':'Impossibile salvare il file sul server.');throw 0}};
+const fget=async id=>{const r=await API.api('GET','/api/f/'+id);return r.ok?r.json():undefined};
+const fdel=async id=>{try{await API.api('DELETE','/api/f/'+id)}catch(e){}};
 const readFile=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!f.type.startsWith('image/'))return res({name:f.name,url:r.result});
  const im=new Image();im.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({name:f.name,url:c.toDataURL('image/jpeg',.82)})};im.src=r.result};r.readAsDataURL(f)});
 async function showFile(id){const f=await fget(id);if(!f)return alert('Nessun file');
@@ -419,10 +502,10 @@ function setView(){const a=DB.azienda,P=DB.params;
  const L={inpsDip:'INPS dipendente %',irpef1:'IRPEF 1° scaglione %',irpef1Max:'1° scaglione fino a €',irpef2:'IRPEF 2° scaglione %',irpef2Max:'2° scaglione fino a €',irpef3:'IRPEF 3° scaglione %',addReg:'Addizionale regionale %',addCom:'Addizionale comunale % (standard)',tfr:'TFR %',inpsDatore:'INPS datore % (stima)',straord:'Maggiorazione straordinari %',nl1:'NL schijf 1 %',nl1Max:'NL schijf 1 fino a €',nl2:'NL schijf 2 %',nl2Max:'NL schijf 2 fino a €',nl3:'NL schijf 3 %',ahk:'Algemene heffingskorting max €',ahkStart:'AHK inizio riduzione €',ahkAbate:'AHK riduzione %',ak1:'Arbeidskorting 1ª fascia %',ak1Max:'Arbeidskorting 1ª fascia fino a €',ak2:'Arbeidskorting 2ª fascia %',ak2Max:'Arbeidskorting 2ª fascia fino a €',ak2base:'Arbeidskorting base 2ª fascia €',akMax:'Arbeidskorting max €',akStart:'Arbeidskorting inizio riduzione €',akAbate:'Arbeidskorting riduzione %',iack:'IACK max €',iackStart:'IACK soglia €',iackPct:'IACK %',vakantiegeld:'Vakantiegeld %',zvw:'Zvw datore %',awfLow:'AWf (WW) premio basso % – contratto a tempo indeterminato',awfHigh:'AWf (WW) premio alto % – tempo determinato / a chiamata',aof:'Aof (WIA) premio % – piccolo datore',wko:'Wko asilo nido datore %',whk:'Whk media (WGA + Ziektewet) % – stima',bollo:'Marca da bollo €',bolloSoglia:'Soglia bollo €'};
  $('#main').innerHTML=`<h2 class="t">⚙️ Impostazioni azienda e parametri</h2><form id="f"><div class="card"><h4 style="margin-top:0">Dati azienda (compaiono su fatture, bolle, preventivi, buste)</h4><div class="grid">${[['nome','Ragione sociale'],['piva','P.IVA / BTW-nr'],['cf','Codice fiscale / KvK'],['indirizzo','Indirizzo'],['iban','IBAN'],['email','Email'],['tel','Telefono']].map(([k,l])=>`<div><label>${l}</label><input name="a_${k}" value="${esc(a[k])}"></div>`).join('')}</div></div>
  <div class="card"><h4 style="margin-top:0">Parametri fiscali e contributivi (aggiornali ogni anno)</h4><div class="grid">${Object.keys(L).map(k=>`<div><label>${L[k]}</label><input name="p_${k}" value="${P[k]}"></div>`).join('')}</div></div><button>Salva impostazioni</button></form>
- <div class="card" style="margin-top:14px"><h4 style="margin-top:0">Backup</h4><div class="bar"><button class="g" id="ex">Esporta backup (JSON + allegati)</button><label class="btn g" style="margin:0;color:var(--pr);border:1px solid var(--br)">Importa backup<input type="file" id="im" accept=".json" hidden></label></div><p class="note">I dati sono salvati nel browser di questo computer. Fai un backup regolare.</p></div>`;
+ <div class="card" style="margin-top:14px"><h4 style="margin-top:0">Backup</h4><div class="bar"><button class="g" id="ex">Esporta backup (JSON + allegati)</button><label class="btn g" style="margin:0;color:var(--pr);border:1px solid var(--br)">Importa backup<input type="file" id="im" accept=".json" hidden></label></div><p class="note">I dati sono salvati nel tuo account sul server e sincronizzati su tutti i tuoi dispositivi. Un backup regolare è comunque consigliato.</p></div>`;
  $('#f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);for(const[k,v]of fd){if(k.startsWith('a_'))DB.azienda[k.slice(2)]=v;else DB.params[k.slice(2)]=num(v)}save();alert('Salvato')};
  $('#ex').onclick=async()=>{const files={};for(const t of['acquisti','bolleRic','listino','speseGen','spesePers'])for(const r of DB[t])if(r.fileId)files[r.fileId]=await fget(r.fileId);const b=new Blob([JSON.stringify({DB,files})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`myoffice-backup-${oggi()}.json`;a.click()};
- $('#im').onchange=async e=>{const j=JSON.parse(await e.target.files[0].text());if(!confirm('Sostituire tutti i dati attuali?'))return;DB=j.DB;save();for(const k in j.files)await fput(k,j.files[k]);location.reload()}}
+ $('#im').onchange=async e=>{const j=JSON.parse(await e.target.files[0].text());if(!confirm('Sostituire tutti i dati attuali?'))return;DB=j.DB;save();for(const k in j.files)await fput(k,j.files[k]);await flush();location.reload()}}
 function barChart(a,b){const W=720,H=230,L=46,B=26,T=10,n=12,gw=(W-L-10)/n,mx=Math.max(1,...a,...b),nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(mx)));return Math.ceil(mx/p*2)/2*p})();
  const y=v=>T+(H-T-B)*(1-v/nice),sh=v=>v>=1000?(v/1000).toLocaleString(window.LOC||'it-IT',{maximumFractionDigits:1})+'k':String(Math.round(v));
  let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img">`;

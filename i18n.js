@@ -419,6 +419,29 @@ Lingua|Taal|Language
 Cerca nei cassetti…|Zoeken in laden…|Search drawers…
 Menu|Menu|Menu
 Gestione ufficio|Kantoorbeheer|Office management
+Accedi|Inloggen|Sign in
+Registrati|Registreren|Sign up
+Crea account|Account aanmaken|Create account
+Esci|Uitloggen|Sign out
+Email o password errate.|E-mail of wachtwoord onjuist.|Wrong email or password.
+Email non valida.|Ongeldig e-mailadres.|Invalid email.
+La password deve avere almeno 8 caratteri.|Het wachtwoord moet minstens 8 tekens hebben.|The password must be at least 8 characters.
+Esiste già un account con questa email.|Er bestaat al een account met dit e-mailadres.|An account with this email already exists.
+Troppi tentativi: riprova più tardi.|Te veel pogingen: probeer het later opnieuw.|Too many attempts: try again later.
+Le registrazioni sono chiuse.|Registraties zijn gesloten.|Registrations are closed.
+Richiesta non valida.|Ongeldig verzoek.|Invalid request.
+Errore, riprova.|Fout, probeer opnieuw.|Error, please try again.
+Server non raggiungibile.|Server niet bereikbaar.|Server unreachable.
+Importazione non riuscita.|Importeren mislukt.|Import failed.
+☁ Sincronizzato|☁ Gesynchroniseerd|☁ Synced
+⏳ Salvataggio…|⏳ Opslaan…|⏳ Saving…
+⚠ Offline – salvato sul dispositivo|⚠ Offline – op het apparaat opgeslagen|⚠ Offline – saved on this device
+Su questo dispositivo ci sono già dei dati. Vuoi importarli nel tuo account?|Er staan al gegevens op dit apparaat. Wil je ze in je account importeren?|There is already data on this device. Import it into your account?
+Hai modifiche fatte offline che non sono state sincronizzate. Usare i dati del server (le modifiche offline andranno perse)?|Je hebt offline wijzigingen die niet zijn gesynchroniseerd. De servergegevens gebruiken (offline wijzigingen gaan verloren)?|You have offline changes that were not synced. Use the server data (offline changes will be lost)?
+I dati sono stati modificati da un altro dispositivo: ricarico la versione aggiornata.|De gegevens zijn op een ander apparaat gewijzigd: de bijgewerkte versie wordt geladen.|The data was changed on another device: reloading the updated version.
+File troppo grande o limite raggiunto.|Bestand te groot of limiet bereikt.|File too large or limit reached.
+Impossibile salvare il file sul server.|Bestand kon niet op de server worden opgeslagen.|Could not save the file on the server.
+I dati sono salvati nel tuo account sul server e sincronizzati su tutti i tuoi dispositivi. Un backup regolare è comunque consigliato.|De gegevens staan in je account op de server en worden op al je apparaten gesynchroniseerd. Een regelmatige back-up blijft aan te raden.|Your data is stored in your account on the server and synced across all your devices. A regular backup is still recommended.
 Costi extra (preventivi)|Extra kosten (offertes)|Extra costs (quotes)
 Planning preventivo|Planning offerte|Quote planning
 PLANNING PREVENTIVO|PLANNING OFFERTE|QUOTE PLANNING
