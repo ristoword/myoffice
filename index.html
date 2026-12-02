@@ -97,7 +97,7 @@ const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Ag
 
 /* ============ dati ============ */
 const DEF=()=>({azienda:{nome:'',piva:'',cf:'',indirizzo:'',iban:'',email:'',tel:'',paese:'IT'},
- acquisti:[],bolleRic:[],listino:[],speseGen:[],spesePers:[],guadagni:[],speseVarie:[],bolleEm:[],preventivi:[],fatture:[],dipendenti:[],giornate:{},versamenti:[],buste:[],
+ acquisti:[],bolleRic:[],listino:[],speseGen:[],spesePers:[],guadagni:[],speseVarie:[],costiExtra:[],planning:[],bolleEm:[],preventivi:[],fatture:[],dipendenti:[],giornate:{},versamenti:[],buste:[],
  params:{inpsDip:9.19,irpef1:23,irpef1Max:28000,irpef2:33,irpef2Max:50000,irpef3:43,addReg:1.73,addCom:0.8,tfr:6.91,inpsDatore:30,straord:25,
  nl1:35.75,nl1Max:38883,nl2:37.56,nl2Max:78426,nl3:49.5,ahk:3115,ahkStart:29736,ahkAbate:6.398,ak1:8.324,ak1Max:11965,ak2:31.009,ak2Max:25845,ak2base:996,akMax:5685,akStart:45592,akAbate:6.51,iack:3032,iackStart:6239,iackPct:11.45,vakantiegeld:8,zvw:6.10,awfLow:2.74,awfHigh:7.74,aof:6.27,wko:0.50,whk:1.52,bollo:2,bolloSoglia:77.47}});
 let DB;try{DB=JSON.parse(localStorage.getItem('myoffice'))||DEF()}catch{DB=DEF()}
@@ -126,11 +126,12 @@ const S={
  listino:{t:'Prezzi di acquisto e listino',ic:'🏷️',file:1,fields:[['art','Articolo','text','w2'],['cod','Codice','text'],['um','Unità','text'],['fornitore','Fornitore','text'],['bolla','Da bolla','bolla'],['data','Data prezzo','date'],['pacq','Prezzo acquisto €','number'],['ric','Ricarico %','number'],['pven','Prezzo vendita € (vuoto=calcolato)','number'],['aliq','IVA vendita','sel',AL]],cols:['art','cod','fornitore','data','pacq','ric','pven']},
  speseGen:{t:'Spese generiche',ic:'🧾',file:1,fields:[['data','Data','date'],['fornitore','Fornitore','text'],['descr','Descrizione','text','w2'],['cat','Categoria (affitto, utenze…)','text'],['imp','Imponibile €','number'],['aliq','Aliquota IVA','sel',AL],['detr','IVA detraibile %','number'],['pag','Pagamento','sel',['Da pagare','Pagato']]],iva:1,cols:['data','fornitore','descr','cat','imp','iva','tot']},
  guadagni:{t:'Guadagno personale a giornata',ic:'💰',file:0,fields:[['data','Giorno','date'],['descr','Lavoro / cliente','text','w2'],['ricavo','Incasso del giorno €','number'],['costi','Costi del giorno €','number'],['note','Note','text','wf']],cols:['data','descr','ricavo','costi','tot','note']},
+ costiExtra:{t:'Costi extra (preventivi)',ic:'➕',file:0,fields:[['voce','Voce (es. parcheggio)','text','w2'],['um','Unità (forfait, giorno, km…)','text'],['imp','Importo €','number'],['aliq','Aliquota IVA','sel',AL],['note','Note','text','wf']],cols:['voce','um','imp','aliq','note']},
  speseVarie:{t:'Spese varie ed eventuali',ic:'🧩',file:1,fields:[['data','Data','date'],['descr','Descrizione','text','w2'],['cat','Categoria','text'],['tot','Importo €','number'],['pag','Pagamento','sel',['Pagato','Da pagare']],['note','Note','text','wf']],cols:['data','descr','cat','tot','pag','note']},
  spesePers:{t:'Spese personali',ic:'👤',file:1,fields:[['data','Data','date'],['descr','Descrizione','text','w2'],['cat','Categoria','text'],['tot','Importo €','number'],['note','Note','text']],cols:['data','descr','cat','tot','note']}
 };
 const LBL={data:'Data',fornitore:'Fornitore',numdoc:'N° doc',descr:'Descrizione',imp:'Imponibile',iva:'IVA',tot:'Totale',pag:'Pagamento',note:'Note',art:'Articolo',cod:'Codice',pacq:'Acquisto',ric:'Ricarico %',pven:'Vendita',cat:'Categoria'};
-LBL.ricavo='Incasso';LBL.costi='Costi';
+LBL.ricavo='Incasso';LBL.costi='Costi';LBL.voce='Voce';LBL.um='Unità';LBL.aliq='IVA';
 const MON=new Set(['imp','iva','tot','pacq','pven','ricavo','costi']);
 function calc(k,r){if(S[k].iva){r.imp=num(r.imp);r.aliq=num(r.aliq);r.iva=r2(r.imp*r.aliq/100);r.tot=r2(r.imp+r.iva);if(k==='speseGen'&&(r.detr===''||r.detr==null))r.detr=100}
  if(k==='listino'){r.pacq=num(r.pacq);r.ric=num(r.ric);if(!num(r.pven))r.pven=r2(r.pacq*(1+r.ric/100));else r.pven=num(r.pven)}
@@ -148,7 +149,7 @@ function genView(k){const s=S[k],rows=DB[k];
  const tot=list.reduce((a,r)=>a+num(r.tot||r.imp||0),0);
  let kp='';if(k==='guadagni'){const t0=oggi(),sm=f=>r2(rows.filter(f).reduce((a,r)=>a+num(r.tot),0)),mese=t0.slice(0,7),giorni=new Set(rows.filter(r=>(r.data||'').startsWith(t0.slice(0,4))).map(r=>r.data)).size;
   kp=`<div class="kp"><div><span>Oggi</span><b>${eur(sm(r=>r.data===t0))}</b></div><div><span>Questo mese</span><b>${eur(sm(r=>(r.data||'').startsWith(mese)))}</b></div><div><span>Quest'anno</span><b>${eur(sm(r=>(r.data||'').startsWith(t0.slice(0,4))))}</b></div><div><span>Media per giornata lavorata</span><b>${eur(giorni?sm(r=>(r.data||'').startsWith(t0.slice(0,4)))/giorni:0)}</b></div></div>`}
- $('#main').innerHTML=`<h2 class="t">${s.ic} ${s.t}</h2>${kp}<div class="bar"><button id="add">+ Nuovo</button>${k==='listino'?'<button class="g" id="bulk">Incolla più righe da bolla</button>':''}<input id="q" placeholder="Cerca…" style="max-width:260px" value="${esc(window._q||'')}"><span class="mu">${list.length} voci${k!=='bolleRic'&&k!=='listino'?' · totale '+eur(tot):''}</span></div>
+ $('#main').innerHTML=`<h2 class="t">${s.ic} ${s.t}</h2>${kp}<div class="bar"><button id="add">+ Nuovo</button>${k==='listino'?'<button class="g" id="bulk">Incolla più righe da bolla</button>':''}<input id="q" placeholder="Cerca…" style="max-width:260px" value="${esc(window._q||'')}"><span class="mu">${list.length} voci${k!=='bolleRic'&&k!=='listino'&&k!=='costiExtra'?' · totale '+eur(tot):''}</span></div>
  <div class="card tw"><table><tr>${s.cols.map(c=>`<th class="${MON.has(c)?'n':''}">${LBL[c]||c}</th>`).join('')}<th>File</th><th></th></tr>
  ${list.map(r=>`<tr>${s.cols.map(c=>`<td class="${MON.has(c)?'n':''}">${c==='data'?fdate(r[c]):MON.has(c)?eur(r[c]):esc(r[c])}</td>`).join('')}<td>${r.fileId?`<a href="#" data-f="${r.fileId}">📎 apri</a>`:''}</td><td class="n"><button class="s g" data-e="${r.id}">Modifica</button> <button class="s d" data-d="${r.id}">✕</button></td></tr>`).join('')||`<tr><td colspan="${s.cols.length+2}" class="mu">Cassetto vuoto.</td></tr>`}</table></div>`;
  $('#q').oninput=e=>{window._q=e.target.value;genView(k);$('#q').focus();$('#q').setSelectionRange(99,99)};
@@ -196,9 +197,9 @@ function docForm(k,rec,pre){const d=DOC[k],anno=new Date().getFullYear();
  openDlg(`<h3>${d.t} ${rec?rec.prog+'/'+rec.anno:'(nuov'+(k==='bolleEm'?'a':'o')+')'}</h3><form id="f"><div class="grid"><div><label>Data</label><input name="data" type="date" value="${r.data}"></div>
  ${d.ex.map(f=>fieldHTML(f,r[f[0]],k).replace(/^<div class="[^"]*"/,`<div class="${cls(f)}"`)).join('')}</div>
  <h4>Righe${d.listino?' <span class="mu" style="font-weight:400">– scrivi o scegli un articolo del listino prezzi caricato; non è obbligatorio</span>':''}</h4>
- <datalist id="lst">${DB.listino.map(l=>`<option value="${esc(l.art)}">${eur(l.pven)}</option>`).join('')}</datalist>
+ <datalist id="lst">${DB.listino.map(l=>`<option value="${esc(l.art)}">${eur(l.pven)}</option>`).join('')}${d.listino?DB.costiExtra.map(c=>`<option value="${esc(c.voce)}">${eur(c.imp)}</option>`).join(''):''}</datalist>
  <div class="tw"><table id="rt"><tr><th>Descrizione</th><th>Q.tà</th><th>UM</th>${d.prezzi?'<th>Prezzo €</th><th>Sc.%</th><th>IVA</th>':''}<th></th></tr></table></div>
- <div class="bar" style="margin-top:8px"><button type="button" class="g" id="ar">+ Riga</button>${k==='fatture'?`<label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" name="bollo" style="width:auto" ${r.bollo?'checked':''}> Marca da bollo ${eur(DB.params.bollo)} (operazioni esenti > ${eur(DB.params.bolloSoglia)})</label>`:''}</div>
+ <div class="bar" style="margin-top:8px"><button type="button" class="g" id="ar">+ Riga</button>${d.listino&&DB.costiExtra.length?`<select id="ax" style="max-width:240px"><option value="">+ Costo extra…</option>${DB.costiExtra.map(c=>`<option value="${c.id}">${esc(c.voce)} – ${eur(c.imp)}</option>`).join('')}</select>`:''}${k==='fatture'?`<label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" name="bollo" style="width:auto" ${r.bollo?'checked':''}> Marca da bollo ${eur(DB.params.bollo)} (operazioni esenti > ${eur(DB.params.bolloSoglia)})</label>`:''}</div>
  <div id="tt" class="kp"></div><div><label>Note</label><textarea name="note" rows="2">${esc(r.note)}</textarea></div>
  <div class="bar" style="margin-top:12px">${locked?'':'<button>Salva</button>'}<button type="button" class="g" onclick="dlg.close()">Chiudi</button></div></form>`);
  const rt=$('#rt'),rows=[...r.righe.map(x=>({...x}))];
@@ -207,10 +208,11 @@ function docForm(k,rec,pre){const d=DOC[k],anno=new Date().getFullYear();
   const costo=rows.reduce((a,x)=>{const l=DB.listino.find(l=>l.art&&l.art.toLowerCase()===String(x.desc).toLowerCase());return a+(l?num(x.qta)*num(l.pacq):0)},0);
   $('#tt').innerHTML=`<div><span>Imponibile</span><b>${eur(t.imp)}</b></div><div><span>IVA</span><b>${eur(t.iva)}</b></div>${b?`<div><span>Bollo</span><b>${eur(b)}</b></div>`:''}<div><span>Totale</span><b>${eur(t.imp+t.iva+b)}</b></div>${k==='preventivi'&&costo?`<div><span>Margine su costi noti</span><b>${eur(t.imp-costo)}</b></div>`:''}`};
  rt.oninput=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const x=rows[tr.dataset.i],c=e.target.className;
-  if(c==='rd'){x.desc=e.target.value;const l=d.listino&&DB.listino.find(l=>l.art===x.desc);if(l){x.prezzo=l.pven;x.um=l.um||'pz';x.aliq=l.aliq;draw()}}
+  if(c==='rd'){x.desc=e.target.value;const l=d.listino&&DB.listino.find(l=>l.art===x.desc),ce=d.listino&&DB.costiExtra.find(l=>l.voce===x.desc);if(l){x.prezzo=l.pven;x.um=l.um||'pz';x.aliq=l.aliq;draw()}else if(ce){x.prezzo=ce.imp;x.um=ce.um||'cad.';x.aliq=ce.aliq;draw()}}
   else if(c==='rq')x.qta=e.target.value;else if(c==='ru')x.um=e.target.value;else if(c==='rp')x.prezzo=e.target.value;else if(c==='rs')x.sc=e.target.value;else if(c==='ra')x.aliq=e.target.value;tot()};
  rt.onclick=e=>{if(e.target.classList.contains('rx')){rows.splice(e.target.closest('tr').dataset.i,1);draw()}};
  $('#ar').onclick=()=>{rows.push({desc:'',qta:1,um:'pz',prezzo:'',sc:0,aliq:22});draw()};
+ if($('#ax'))$('#ax').onchange=e=>{const ce=DB.costiExtra.find(c=>c.id===e.target.value);if(ce){rows.push({desc:ce.voce,qta:1,um:ce.um||'cad.',prezzo:ce.imp,sc:0,aliq:ce.aliq});draw()}e.target.value=''};
  draw();if($('#f').bollo)$('#f').bollo.onchange=tot;
  $('#f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),o=rec||{id:uid()};o.data=fd.get('data');d.ex.forEach(f=>o[f[0]]=fd.get(f[0]));o.note=fd.get('note');o.bollo=!!fd.get('bollo');
   o.righe=rows.filter(x=>x.desc||num(x.prezzo));
@@ -352,6 +354,66 @@ function printBusta(d,mm,p){const a=DB.azienda,[y,m]=mm.split('-'),row=v=>`<tr><
  <table><tr><th>Voce</th><th class="n">Importo</th></tr>${p.voci.map(row).join('')}<tr><td><b>Totale lordo</b></td><td class="n"><b>${eur(p.lordo)}</b></td></tr>${p.tratt.map(row).join('')}${(p.agg||[]).map(row).join('')}<tr><td><b>NETTO DA CORRISPONDERE</b></td><td class="n"><b>${eur(p.net)}</b></td></tr></table><h4>Dati informativi</h4><table>${p.info.map(row).join('')}</table>
  <h4>Riferimenti</h4><ul style="font-size:11px">${p.rif.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="font-size:11px">Documento generato da MyOffice con calcoli indicativi: verificare con consulente del lavoro / loonadministratie.</p>${d.iban?'<p>Accredito su IBAN '+esc(d.iban)+'</p>':''}</body></html>`)}
 
+/* ============ planning preventivo ============ */
+const GG=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'],GGF=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+function planCalc(r){const per=r.persone||[],n=per.reduce((s,p)=>s+num(p.qta),0),oreSett=(r.giorni||[]).reduce((s,g)=>s+num(g.ore),0),sett=num(r.sett)||1,orePers=r2(oreSett*sett),oreTot=r2(orePers*n);
+ const costoPers=r2(per.reduce((s,p)=>s+num(p.qta)*num(p.tariffa),0)*orePers),extra=r2((r.extra||[]).reduce((s,e)=>s+num(e.qta)*num(e.importo),0)),costo=r2(costoPers+extra),imp=r2(costo*(1+num(r.ric)/100)),iva=r2(imp*num(r.aliq)/100);
+ return{n,orePers,oreTot,costoPers,extra,costo,imp,iva,tot:r2(imp+iva),sett}}
+const planDays=r=>GG.filter((g,i)=>num(r.giorni[i].ore)>0).join(' ');
+function planView(){const rows=[...DB.planning].sort((a,b)=>(b.dal||'').localeCompare(a.dal||''));
+ const week=GGF.map((g,i)=>{const it=rows.filter(r=>num(r.giorni[i].ore)>0).map(r=>{const c=planCalc(r);return `<div><b>${esc(r.cliente)}</b> · ${esc(r.giorni[i].luogo||r.luogo)} <span class="mu">(${num(r.giorni[i].ore)} h × ${c.n} pers.)</span></div>`}).join('');return `<tr><td style="width:130px"><b>${g}</b></td><td>${it||'<span class="mu">Nessuna attività</span>'}</td></tr>`}).join('');
+ $('#main').innerHTML=`<h2 class="t">📅 Planning preventivo</h2><div class="bar"><button id="add">+ Nuovo planning</button></div>
+ <div class="card"><h4 style="margin-top:0">Settimana tipo – chi lavora dove</h4><table>${week}</table></div>
+ <div class="card tw"><table><tr><th>Cliente</th><th>Tipo di lavoro</th><th>Dove</th><th>Giorni</th><th class="n">Totale ore uomo</th><th class="n">Costo totale</th><th class="n">Prezzo al cliente</th><th></th></tr>
+ ${rows.map(r=>{const c=planCalc(r);return `<tr><td>${esc(r.cliente)}</td><td>${esc(r.tipo)}</td><td>${esc(r.luogo)}</td><td>${planDays(r)}${c.sett>1?' · '+c.sett+' settimane':''}</td><td class="n">${c.oreTot} h</td><td class="n">${eur(c.costo)}</td><td class="n">${eur(c.imp)}</td><td class="n"><button class="s g" data-p="${r.id}">Stampa</button> <button class="s g" data-q="${r.id}">→ Preventivo</button> <button class="s g" data-e="${r.id}">Modifica</button> <button class="s d" data-d="${r.id}">✕</button></td></tr>`}).join('')||'<tr><td colspan="8" class="mu">Nessun planning.</td></tr>'}</table></div>`;
+ $('#add').onclick=()=>planForm();
+ const find=b=>DB.planning.find(r=>r.id===b.dataset.p||r.id===b.dataset.q||r.id===b.dataset.e);
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>planForm(find(b)));
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>printPlan(find(b)));
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>planToQuote(find(b)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare?')){DB.planning=DB.planning.filter(r=>r.id!==b.dataset.d);save();planView()}})}
+function planForm(rec){
+ const r=rec?JSON.parse(JSON.stringify(rec)):{cliente:'',tipo:'',luogo:'',dal:oggi(),sett:1,note:'',giorni:GG.map((_,i)=>({ore:i<5?8:'',luogo:''})),persone:[{nome:'',qta:1,tariffa:''}],extra:[],ric:0,aliq:22},per=r.persone,ext=r.extra;
+ openDlg(`<h3>📅 Planning preventivo – ${rec?'modifica':'nuovo'}</h3><form id="f"><div class="grid">
+ <div class="w2"><label>Nome cliente</label><input name="cliente" value="${esc(r.cliente)}" required></div><div class="w2"><label>Tipo di lavoro</label><input name="tipo" value="${esc(r.tipo)}"></div>
+ <div class="w2"><label>Dove (luogo / cantiere)</label><input name="luogo" value="${esc(r.luogo)}"></div><div><label>Dal giorno</label><input type="date" name="dal" value="${esc(r.dal)}"></div><div><label>Numero di settimane</label><input name="sett" value="${esc(r.sett)}"></div></div>
+ <h4>Giorni della settimana</h4><div class="tw"><table><tr><th>Giorno</th><th>Ore per persona</th><th>Dove (se diverso)</th></tr>${GGF.map((g,i)=>`<tr><td>${g}</td><td><input name="ore${i}" value="${esc(r.giorni[i].ore)}" style="width:90px" placeholder="0"></td><td><input name="dove${i}" value="${esc(r.giorni[i].luogo)}"></td></tr>`).join('')}</table></div>
+ <h4>Personale e costo orario</h4><div class="tw"><table id="pt"><tr><th>Nome / ruolo</th><th>N° persone</th><th>Costo orario €</th><th></th></tr></table></div><div class="bar" style="margin-top:8px"><button type="button" class="g" id="ap">+ Persona</button></div>
+ <h4>Costi extra</h4><datalist id="xl">${DB.costiExtra.map(c=>`<option value="${esc(c.voce)}">${eur(c.imp)}</option>`).join('')}</datalist><div class="tw"><table id="et"><tr><th>Voce extra (es. parcheggio)</th><th>Q.tà</th><th>Importo €</th><th></th></tr></table></div>
+ <div class="bar" style="margin-top:8px"><button type="button" class="g" id="ae">+ Costo extra</button>${DB.costiExtra.length?`<select id="ac" style="max-width:260px"><option value="">Aggiungi dal catalogo…</option>${DB.costiExtra.map(c=>`<option value="${c.id}">${esc(c.voce)} – ${eur(c.imp)}</option>`).join('')}</select>`:''}</div>
+ <div class="grid" style="margin-top:8px"><div><label>Ricarico %</label><input name="ric" value="${esc(r.ric)}"></div><div><label>Aliquota IVA</label><select name="aliq">${AL.map(a=>`<option value="${a.v}" ${num(r.aliq)===a.v?'selected':''}>${a.t}</option>`).join('')}</select></div><div class="wf"><label>Note</label><textarea name="note" rows="2">${esc(r.note)}</textarea></div></div>
+ <div id="tt" class="kp"></div><div class="bar"><button>Salva</button><button type="button" class="g" onclick="dlg.close()">Annulla</button></div></form>`);
+ const F=$('#f'),tot=()=>{const c=planCalc(r);$('#tt').innerHTML=`<div><span>Totale ore (per persona)</span><b>${c.orePers} h</b></div><div><span>Totale ore uomo</span><b>${c.oreTot} h</b></div><div><span>Costo personale</span><b>${eur(c.costoPers)}</b></div><div><span>Costi extra</span><b>${eur(c.extra)}</b></div><div><span>Costo totale</span><b>${eur(c.costo)}</b></div><div><span>Prezzo al cliente (imponibile)</span><b>${eur(c.imp)}</b></div><div><span>Totale con IVA</span><b>${eur(c.tot)}</b></div>`};
+ const drawP=()=>{$('#pt').querySelectorAll('tr[data-i]').forEach(x=>x.remove());per.forEach((p,i)=>$('#pt').insertAdjacentHTML('beforeend',`<tr data-i="${i}"><td><input class="pn" value="${esc(p.nome)}" placeholder="Nome / ruolo"></td><td><input class="pq" value="${esc(p.qta)}" style="width:80px"></td><td><input class="pc" value="${esc(p.tariffa)}" style="width:100px"></td><td><button type="button" class="s d px">✕</button></td></tr>`));tot()};
+ const drawE=()=>{$('#et').querySelectorAll('tr[data-i]').forEach(x=>x.remove());ext.forEach((x,i)=>$('#et').insertAdjacentHTML('beforeend',`<tr data-i="${i}"><td><input class="en" list="xl" value="${esc(x.voce)}"></td><td><input class="eq" value="${esc(x.qta)}" style="width:80px"></td><td><input class="ei" value="${esc(x.importo)}" style="width:100px"></td><td><button type="button" class="s d ex">✕</button></td></tr>`));tot()};
+ F.addEventListener('input',e=>{const t=e.target,tr=t.closest('tr[data-i]');
+  if(tr&&t.closest('#pt')){const p=per[tr.dataset.i];if(t.classList.contains('pn'))p.nome=t.value;else if(t.classList.contains('pq'))p.qta=t.value;else p.tariffa=t.value}
+  else if(tr&&t.closest('#et')){const x=ext[tr.dataset.i];if(t.classList.contains('en')){x.voce=t.value;const k=DB.costiExtra.find(c=>c.voce===x.voce);if(k&&!num(x.importo)){x.importo=k.imp;drawE();return}}else if(t.classList.contains('eq'))x.qta=t.value;else x.importo=t.value}
+  else{const n=t.name;if(/^ore\d$/.test(n))r.giorni[+n[3]].ore=t.value;else if(/^dove\d$/.test(n))r.giorni[+n[4]].luogo=t.value;else if(n==='sett')r.sett=t.value;else if(n==='ric')r.ric=t.value;else if(n==='aliq')r.aliq=t.value}
+  tot()});
+ F.addEventListener('change',e=>{if(e.target.name==='aliq'){r.aliq=e.target.value;tot()}});
+ F.addEventListener('click',e=>{const t=e.target;if(t.classList.contains('px')){per.splice(t.closest('tr').dataset.i,1);drawP()}else if(t.classList.contains('ex')){ext.splice(t.closest('tr').dataset.i,1);drawE()}});
+ $('#ap').onclick=()=>{per.push({nome:'',qta:1,tariffa:''});drawP()};
+ $('#ae').onclick=()=>{ext.push({voce:'',qta:1,importo:''});drawE()};
+ if($('#ac'))$('#ac').onchange=e=>{const k=DB.costiExtra.find(c=>c.id===e.target.value);if(k){ext.push({voce:k.voce,qta:1,importo:k.imp});drawE()}e.target.value=''};
+ drawP();drawE();
+ F.onsubmit=e=>{e.preventDefault();const fd=new FormData(F),o=rec||{id:uid()};['cliente','tipo','luogo','dal','note'].forEach(k=>o[k]=fd.get(k));
+  o.sett=num(r.sett)||1;o.ric=num(r.ric);o.aliq=num(r.aliq);o.giorni=r.giorni.map(g=>({ore:num(g.ore)||'',luogo:g.luogo||''}));o.persone=per.filter(p=>p.nome||num(p.tariffa));o.extra=ext.filter(x=>x.voce||num(x.importo));
+  if(!rec)DB.planning.push(o);save();dlg.close();planView()}}
+function planToQuote(r){const c=planCalc(r),m=1+num(r.ric)/100,al=num(r.aliq),righe=[];
+ (r.persone||[]).forEach(p=>righe.push({desc:'Manodopera '+(r.tipo||'')+' – '+(p.nome||'personale')+' ('+num(p.qta)+' pers.)',qta:r2(c.orePers*num(p.qta)),um:'h',prezzo:r2(num(p.tariffa)*m),sc:0,aliq:al}));
+ (r.extra||[]).forEach(x=>righe.push({desc:x.voce,qta:num(x.qta)||1,um:'cad.',prezzo:r2(num(x.importo)*m),sc:0,aliq:al}));
+ const sched=GG.map((g,i)=>num(r.giorni[i].ore)>0?g+' '+num(r.giorni[i].ore)+'h'+(r.giorni[i].luogo?' ('+r.giorni[i].luogo+')':''):'').filter(Boolean).join(', ');
+ go('preventivi');docForm('preventivi',null,{dest:r.cliente,oggetto:[r.tipo,r.luogo].filter(Boolean).join(' – '),righe,note:'Planning: '+sched+' – dal '+fdate(r.dal)+' per '+c.sett+' settimane.'})}
+function printPlan(r){const a=DB.azienda,c=planCalc(r);
+ openPrint(`<html><head><meta charset="utf-8"><title>Planning preventivo</title><style>${printCSS()}</style></head><body><div class="h"><div><b style="font-size:16px">${esc(a.nome||'La tua azienda')}</b><br>${esc(a.indirizzo)}<br>P.IVA ${esc(a.piva)}</div><div style="text-align:right"><h1>PLANNING PREVENTIVO</h1>Dal ${fdate(r.dal)} · ${c.sett} settimane</div></div>
+ <div class="b"><b>Cliente:</b> ${esc(r.cliente)}<br><b>Tipo di lavoro:</b> ${esc(r.tipo)}<br><b>Dove:</b> ${esc(r.luogo)}</div>
+ <table><tr><th>Giorno</th><th class="n">Ore per persona</th><th>Dove</th></tr>${GGF.map((g,i)=>num(r.giorni[i].ore)>0?`<tr><td>${g}</td><td class="n">${num(r.giorni[i].ore)}</td><td>${esc(r.giorni[i].luogo||r.luogo)}</td></tr>`:'').join('')}</table>
+ <h4>Personale e costo orario</h4><table><tr><th>Nome / ruolo</th><th class="n">N° persone</th><th class="n">Costo orario €</th><th class="n">Importo</th></tr>${(r.persone||[]).map(p=>`<tr><td>${esc(p.nome)}</td><td class="n">${num(p.qta)}</td><td class="n">${eur(num(p.tariffa))}</td><td class="n">${eur(num(p.qta)*num(p.tariffa)*c.orePers)}</td></tr>`).join('')}</table>
+ ${(r.extra||[]).length?`<h4>Costi extra</h4><table><tr><th>Voce</th><th class="n">Q.tà</th><th class="n">Importo €</th><th class="n">Totale</th></tr>${r.extra.map(x=>`<tr><td>${esc(x.voce)}</td><td class="n">${num(x.qta)}</td><td class="n">${eur(num(x.importo))}</td><td class="n">${eur(num(x.qta)*num(x.importo))}</td></tr>`).join('')}</table>`:''}
+ <table style="width:340px;margin:14px 0 0 auto"><tr><td>Totale ore (per persona)</td><td class="n">${c.orePers} h</td></tr><tr><td>Totale ore uomo</td><td class="n">${c.oreTot} h</td></tr><tr><td>Costo personale</td><td class="n">${eur(c.costoPers)}</td></tr><tr><td>Costi extra</td><td class="n">${eur(c.extra)}</td></tr><tr><td><b>Costo totale</b></td><td class="n"><b>${eur(c.costo)}</b></td></tr><tr><td>Prezzo al cliente (imponibile)</td><td class="n">${eur(c.imp)}</td></tr><tr><td>IVA</td><td class="n">${eur(c.iva)}</td></tr><tr><td><b>Totale con IVA</b></td><td class="n"><b>${eur(c.tot)}</b></td></tr></table>
+ ${r.note?`<p><b>Note:</b> ${esc(r.note)}</p>`:''}</body></html>`)}
+
 /* ============ impostazioni, home, backup ============ */
 function setView(){const a=DB.azienda,P=DB.params;
  const L={inpsDip:'INPS dipendente %',irpef1:'IRPEF 1° scaglione %',irpef1Max:'1° scaglione fino a €',irpef2:'IRPEF 2° scaglione %',irpef2Max:'2° scaglione fino a €',irpef3:'IRPEF 3° scaglione %',addReg:'Addizionale regionale %',addCom:'Addizionale comunale % (standard)',tfr:'TFR %',inpsDatore:'INPS datore % (stima)',straord:'Maggiorazione straordinari %',nl1:'NL schijf 1 %',nl1Max:'NL schijf 1 fino a €',nl2:'NL schijf 2 %',nl2Max:'NL schijf 2 fino a €',nl3:'NL schijf 3 %',ahk:'Algemene heffingskorting max €',ahkStart:'AHK inizio riduzione €',ahkAbate:'AHK riduzione %',ak1:'Arbeidskorting 1ª fascia %',ak1Max:'Arbeidskorting 1ª fascia fino a €',ak2:'Arbeidskorting 2ª fascia %',ak2Max:'Arbeidskorting 2ª fascia fino a €',ak2base:'Arbeidskorting base 2ª fascia €',akMax:'Arbeidskorting max €',akStart:'Arbeidskorting inizio riduzione €',akAbate:'Arbeidskorting riduzione %',iack:'IACK max €',iackStart:'IACK soglia €',iackPct:'IACK %',vakantiegeld:'Vakantiegeld %',zvw:'Zvw datore %',awfLow:'AWf (WW) premio basso % – contratto a tempo indeterminato',awfHigh:'AWf (WW) premio alto % – tempo determinato / a chiamata',aof:'Aof (WIA) premio % – piccolo datore',wko:'Wko asilo nido datore %',whk:'Whk media (WGA + Ziektewet) % – stima',bollo:'Marca da bollo €',bolloSoglia:'Soglia bollo €'};
@@ -389,12 +451,12 @@ function home(){const y=new Date().getFullYear(),t0=oggi(),a=DB.azienda,inY=d=>(
  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;go(k);DOC[k]?docForm(k):genForm(k)})}
 
 /* ============ navigazione ============ */
-const NAV=[['Archivi',[['acquisti','Acquisti','🛒'],['bolleRic','Bolle ricevute','📦'],['listino','Prezzi acquisto / Listino','🏷️'],['speseGen','Spese generiche','🧾'],['speseVarie','Spese varie ed eventuali','🧩'],['spesePers','Spese personali','👤'],['guadagni','Guadagno personale a giornata','💰']]],
- ['Documenti emessi',[['bolleEm','Bolla di accompagnamento','🚚'],['preventivi','Preventivi','📝'],['fatture','Fatture','💶']]],
+const NAV=[['Archivi',[['acquisti','Acquisti','🛒'],['bolleRic','Bolle ricevute','📦'],['listino','Prezzi acquisto / Listino','🏷️'],['speseGen','Spese generiche','🧾'],['speseVarie','Spese varie ed eventuali','🧩'],['costiExtra','Costi extra (preventivi)','➕'],['spesePers','Spese personali','👤'],['guadagni','Guadagno personale a giornata','💰']]],
+ ['Documenti emessi',[['bolleEm','Bolla di accompagnamento','🚚'],['preventivi','Preventivi','📝'],['planning','Planning preventivo','📅'],['fatture','Fatture','💶']]],
  ['IVA',[['ivaRiep','Liquidazione IVA','🧮'],['ivaIng','IVA pagata in ingresso','⬇️'],['ivaUsc','IVA da pagare (emesse)','⬆️']]],
  ['Personale',[['dip','Dipendenti e contratti','👥'],['giorn','Giornate dipendenti','🗓️'],['busta','Buste paga','💼']]],
  ['Sistema',[['set','Impostazioni / Backup','⚙️']]]];
-const VIEWS={home,dip:dipView,giorn:giornView,busta:bustaView,set:setView,ivaRiep:()=>ivaView('riep'),ivaIng:()=>ivaView('ing'),ivaUsc:()=>ivaView('usc')};
+const VIEWS={home,planning:planView,dip:dipView,giorn:giornView,busta:bustaView,set:setView,ivaRiep:()=>ivaView('riep'),ivaIng:()=>ivaView('ing'),ivaUsc:()=>ivaView('usc')};
 function go(k,keep){document.body.classList.remove('nav-open');window.scrollTo(0,0);window._q='';if(!keep)location.hash=k;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
  (VIEWS[k]||(S[k]?()=>genView(k):DOC[k]?()=>docView(k):home))()}
 const brand='<div class="brand"><div class="logo">M</div><div><b>MyOffice</b><small>Gestione ufficio</small></div></div>';

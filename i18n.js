@@ -419,6 +419,58 @@ Lingua|Taal|Language
 Cerca nei cassetti…|Zoeken in laden…|Search drawers…
 Menu|Menu|Menu
 Gestione ufficio|Kantoorbeheer|Office management
+Costi extra (preventivi)|Extra kosten (offertes)|Extra costs (quotes)
+Planning preventivo|Planning offerte|Quote planning
+PLANNING PREVENTIVO|PLANNING OFFERTE|QUOTE PLANNING
+Voce (es. parcheggio)|Post (bijv. parkeren)|Item (e.g. parking)
+Unità (forfait, giorno, km…)|Eenheid (vast bedrag, dag, km…)|Unit (flat fee, day, km…)
++ Costo extra…|+ Extra kosten…|+ Extra cost…
++ Costo extra|+ Extra kosten|+ Extra cost
++ Nuovo planning|+ Nieuwe planning|+ New planning
+Nome cliente|Klantnaam|Customer name
+Tipo di lavoro|Soort werk|Type of work
+Dove (luogo / cantiere)|Waar (locatie / werf)|Where (location / site)
+Dove (se diverso)|Waar (indien anders)|Where (if different)
+Dove|Waar|Where
+Dal giorno|Vanaf dag|From day
+Numero di settimane|Aantal weken|Number of weeks
+Giorni della settimana|Dagen van de week|Days of the week
+Giorni|Dagen|Days
+Ore per persona|Uren per persoon|Hours per person
+Personale e costo orario|Personeel en uurtarief|Staff and hourly cost
+Nome / ruolo|Naam / functie|Name / role
+N° persone|Aantal personen|No. of people
+Costo orario €|Uurtarief €|Hourly cost €
++ Persona|+ Persoon|+ Person
+Costi extra|Extra kosten|Extra costs
+Voce extra (es. parcheggio)|Extra post (bijv. parkeren)|Extra item (e.g. parking)
+Aggiungi dal catalogo…|Toevoegen uit catalogus…|Add from catalogue…
+Totale ore (per persona)|Totaal uren (per persoon)|Total hours (per person)
+Totale ore uomo|Totaal manuren|Total man-hours
+Costo personale|Personeelskosten|Staff cost
+Costo totale|Totale kosten|Total cost
+Prezzo al cliente (imponibile)|Prijs voor klant (excl. BTW)|Customer price (excl. VAT)
+Prezzo al cliente|Prijs voor klant|Customer price
+Totale con IVA|Totaal incl. BTW|Total incl. VAT
+Settimana tipo – chi lavora dove|Typische week – wie werkt waar|Typical week – who works where
+Nessun planning.|Nog geen planning.|No planning yet.
+Nessuna attività|Geen activiteit|No activity
+→ Preventivo|→ Offerte|→ Quote
+Lunedì|Maandag|Monday
+Martedì|Dinsdag|Tuesday
+Mercoledì|Woensdag|Wednesday
+Giovedì|Donderdag|Thursday
+Venerdì|Vrijdag|Friday
+Sabato|Zaterdag|Saturday
+Domenica|Zondag|Sunday
+settimane|weken|weeks
+pers.|pers.|pers.
+Manodopera|Arbeid|Labour
+Planning|Planning|Planning
+Planning:|Planning:|Planning:
+dal|vanaf|from
+per|voor|for
+Dal|Vanaf|From
 ⬇ Installa app|⬇ App installeren|⬇ Install app
 Installa MyOffice|MyOffice installeren|Install MyOffice
 Tocca il pulsante Condividi e poi “Aggiungi alla schermata Home”.|Tik op de knop Delen en kies “Zet op beginscherm”.|Tap the Share button, then “Add to Home Screen”.
