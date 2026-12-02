@@ -93,10 +93,10 @@ async function api(req, res, url) {
   if (req.method !== 'GET' && req.headers['x-requested-with'] !== 'myoffice') return send(res, 403, { error: 'forbidden' });
   try {
     if (url === '/api/register' && req.method === 'POST') {
-      if (!OPEN_REG) return send(res, 403, { error: 'closed' });
       if (limited('r' + ip(req), 8, 3600e3)) return send(res, 429, { error: 'toomany' });
       const { email, password } = JSON.parse(await body(req, 4096) || '{}');
       const em = String(email || '').trim().toLowerCase();
+      if (!OPEN_REG && !ADMINS.includes(em)) return send(res, 403, { error: 'closed' });
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em) || em.length > 120) return send(res, 400, { error: 'email' });
       if (typeof password !== 'string' || password.length < 8 || password.length > 200) return send(res, 400, { error: 'password' });
       if (Object.values(users).some(u => u.email === em)) return send(res, 409, { error: 'exists' });
