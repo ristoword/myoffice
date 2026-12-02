@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyOffice – Gestione ufficio</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#0f172a;--mu:#64748b;--br:#e5e9f2;--pr:#4f46e5;--prd:#4338ca;--pr2:#eef2ff;--ok:#059669;--er:#dc2626;--wa:#d97706;--sb1:#0b1020;--sb2:#1e1b4b;--sh:0 1px 2px rgba(15,23,42,.05),0 10px 28px rgba(15,23,42,.06);--r:14px;--c1:#4f46e5;--c2:#f59e0b}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1020;--card:#141a2e;--tx:#e8ecf6;--mu:#93a0b8;--br:#242c45;--pr:#7c83ff;--prd:#6870f0;--pr2:#1d2342;--ok:#34d399;--er:#f87171;--wa:#fbbf24;--sb1:#070a15;--sb2:#14123a;--sh:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.25);--c1:#7c83ff;--c2:#fbbf24}}
+*{box-sizing:border-box}
+body{margin:0;font:14.5px/1.5 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--tx);display:flex;min-height:100vh;-webkit-font-smoothing:antialiased}
+aside{width:268px;background:linear-gradient(180deg,var(--sb1),var(--sb2));color:#c7cfe4;padding:18px 12px;position:sticky;top:0;height:100vh;overflow:auto;flex:none;transition:left .25s}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 18px}.brand b{display:block;color:#fff;font-size:17px;letter-spacing:-.01em}.brand small{color:#8791b0;font-size:12px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#6366f1,#a855f7);display:grid;place-items:center;color:#fff;font-weight:800;font-size:19px;box-shadow:0 6px 16px rgba(99,102,241,.45)}
+aside h2{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:#6f7aa0;margin:18px 10px 6px;font-weight:700}
+aside a{display:flex;align-items:center;gap:11px;padding:7px 10px;border-radius:10px;color:inherit;text-decoration:none;cursor:pointer;font-weight:500;transition:background .15s}
+aside a .ico{width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;font-size:15px;flex:none}
+aside a:hover{background:rgba(255,255,255,.07)}aside a.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 3px 0 0 #818cf8}aside a.on .ico{background:linear-gradient(135deg,#6366f1,#a855f7)}
+.wrap{flex:1;min-width:0;display:flex;flex-direction:column}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 28px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--br)}
+.top .sp{flex:1}.top input{max-width:300px;border-radius:99px;padding:8px 16px}
+#burger{display:none;background:var(--card);color:var(--tx);border:1px solid var(--br);padding:7px 11px}
+.lang{display:inline-flex;background:var(--card);border:1px solid var(--br);border-radius:99px;padding:3px;box-shadow:var(--sh)}.lang button{background:transparent;color:var(--mu);padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:700;letter-spacing:.03em}.lang button:hover{background:var(--pr2)}.lang button.on{background:var(--pr);color:#fff}
+main{padding:28px;max-width:1440px;width:100%;margin:0 auto}
+h2.t{margin:0 0 18px;font-size:26px;font-weight:750;letter-spacing:-.02em}
+h4{font-size:15px;margin:14px 0 8px}
+.card{background:var(--card);border:1px solid var(--br);border-radius:var(--r);padding:18px;margin-bottom:16px;box-shadow:var(--sh)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+button,.btn{background:var(--pr);color:#fff;border:0;border-radius:10px;padding:9px 15px;font:inherit;font-weight:600;cursor:pointer;transition:transform .08s,background .15s,box-shadow .15s;box-shadow:0 2px 6px rgba(79,70,229,.25)}
+button:hover{background:var(--prd)}button:active{transform:scale(.97)}
+button.g{background:var(--card);color:var(--pr);border:1px solid var(--br);box-shadow:none}button.g:hover{background:var(--pr2)}button.d{background:var(--er);box-shadow:none}button.s{padding:4px 10px;font-size:12.5px;border-radius:8px}
+input,select,textarea{font:inherit;padding:9px 11px;border:1px solid var(--br);border-radius:10px;background:var(--card);color:var(--tx);width:100%;transition:border .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--pr);box-shadow:0 0 0 3px color-mix(in srgb,var(--pr) 22%,transparent)}
+label{display:block;font-size:12.5px;font-weight:600;color:var(--mu);margin-bottom:4px}label.chk{display:inline-flex;gap:8px;align-items:center;margin:0;color:var(--tx);font-weight:500}label.chk input{width:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.grid .w2{grid-column:span 2}.grid .wf{grid-column:1/-1}
+table{width:100%;border-collapse:collapse}th,td{padding:10px 10px;border-bottom:1px solid var(--br);text-align:left;vertical-align:top}th{font-size:11.5px;color:var(--mu);text-transform:uppercase;letter-spacing:.06em;font-weight:700}tr:hover td{background:color-mix(in srgb,var(--pr2) 55%,transparent)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.tw{overflow-x:auto}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:16px}.kp div{background:var(--card);border:1px solid var(--br);border-radius:var(--r);padding:14px 16px;box-shadow:var(--sh)}.kp b{display:block;font-size:22px;letter-spacing:-.02em;margin-top:2px}.kp span{color:var(--mu);font-size:12.5px;font-weight:600}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--pr2);color:var(--pr)}.tag.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}.tag.er{background:color-mix(in srgb,var(--er) 15%,transparent);color:var(--er)}
+.ok{color:var(--ok)}.er{color:var(--er)}.mu{color:var(--mu)}
+dialog{border:1px solid var(--br);border-radius:18px;padding:22px;width:min(940px,96vw);background:var(--card);color:var(--tx);max-height:92vh;overflow:auto;box-shadow:0 30px 80px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(8,12,28,.55);backdrop-filter:blur(3px)}
+.note{font-size:13px;color:var(--mu);background:var(--pr2);border-left:3px solid var(--pr);padding:10px 12px;border-radius:8px;margin:10px 0}
+.thumb{max-height:60px;border-radius:6px;border:1px solid var(--br)}
+/* dashboard */
+.hello{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:8px;margin-bottom:18px}.hello h2.t{margin:0}.hello p{margin:2px 0 0;color:var(--mu)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--br);border-radius:var(--r);padding:16px;box-shadow:var(--sh);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--a,var(--pr))}
+.kpi .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:color-mix(in srgb,var(--a,var(--pr)) 14%,transparent)}
+.kpi span{display:block;color:var(--mu);font-size:12.5px;font-weight:600;margin-top:10px}.kpi b{display:block;font-size:25px;letter-spacing:-.02em}
+.dash{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:16px;align-items:start}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qa button{text-align:left;padding:11px 12px}
+.li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--br)}.li:last-child{border:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.tile{display:flex;gap:12px;align-items:center;padding:13px;border:1px solid var(--br);border-radius:var(--r);background:var(--card);cursor:pointer;transition:transform .12s,box-shadow .12s,border .12s}
+.tile:hover{transform:translateY(-2px);box-shadow:var(--sh);border-color:var(--pr)}.tile .ic{width:40px;height:40px;border-radius:12px;background:var(--pr2);display:grid;place-items:center;font-size:19px;flex:none}.tile small{color:var(--mu);display:block;font-size:12px}
+.chart text{fill:var(--mu);font-size:11px}.chart line{stroke:var(--br)}.leg{display:flex;gap:16px;font-size:12.5px;color:var(--mu);margin-bottom:6px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+@media(max-width:1100px){.dash{grid-template-columns:1fr}}
+@media(max-width:900px){aside{position:fixed;left:-290px;z-index:50;box-shadow:0 0 40px rgba(0,0,0,.4)}body.nav-open aside{left:0}#burger{display:inline-block}main{padding:16px}.top{padding:10px 14px}.top input{display:none}.grid .w2{grid-column:auto}}
+@media print{aside,.top{display:none}}
+</style>
+</head>
+<body>
+<aside id="nav"></aside>
+<div class="wrap"><header class="top"><button id="burger" aria-label="Menu">☰</button><input id="gs" placeholder="Cerca nei cassetti…"><div class="sp"></div><div class="lang" id="lang"></div></header><main id="main"></main></div>
+<dialog id="dlg"></dialog>
+<script src="i18n.js"></script>
+<script>
+/* ============ utilità ============ */
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isFinite(n)?n:0};
+const r2=n=>Math.round((n+Number.EPSILON)*100)/100;
+const eur=n=>(+n||0).toLocaleString(window.LOC||'it-IT',{style:'currency',currency:'EUR'});
+const oggi=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fdate=d=>d?d.split('-').reverse().join('/'):'';
+const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+
+/* ============ dati ============ */
+const DEF=()=>({azienda:{nome:'',piva:'',cf:'',indirizzo:'',iban:'',email:'',tel:'',paese:'IT'},
+ acquisti:[],bolleRic:[],listino:[],speseGen:[],spesePers:[],guadagni:[],speseVarie:[],bolleEm:[],preventivi:[],fatture:[],dipendenti:[],giornate:{},versamenti:[],buste:[],
+ params:{inpsDip:9.19,irpef1:23,irpef1Max:28000,irpef2:33,irpef2Max:50000,irpef3:43,addReg:1.73,addCom:0.8,tfr:6.91,inpsDatore:30,straord:25,
+ nl1:35.75,nl1Max:38883,nl2:37.56,nl2Max:78426,nl3:49.5,ahk:3115,ahkStart:29736,ahkAbate:6.398,ak1:8.324,ak1Max:11965,ak2:31.009,ak2Max:25845,ak2base:996,akMax:5685,akStart:45592,akAbate:6.51,iack:3032,iackStart:6239,iackPct:11.45,vakantiegeld:8,zvw:6.51,wwDatore:2.64,bollo:2,bolloSoglia:77.47}});
+let DB;try{DB=JSON.parse(localStorage.getItem('myoffice'))||DEF()}catch{DB=DEF()}
+{const d=DEF();for(const k in d){if(DB[k]===undefined)DB[k]=d[k]}DB.params=Object.assign(d.params,DB.params);if((DB.pv||1)<2){Object.assign(DB.params,d.params);DB.pv=2}DB.azienda=Object.assign(d.azienda,DB.azienda)}
+const save=()=>localStorage.setItem('myoffice',JSON.stringify(DB));
+
+/* file allegati in IndexedDB */
+let _idb;const idb=()=>_idb||(_idb=new Promise((res,rej)=>{const r=indexedDB.open('myoffice-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+const fput=async(id,v)=>{const d=await idb();return new Promise(r=>{const t=d.transaction('f','readwrite');t.objectStore('f').put(v,id);t.oncomplete=r})};
+const fget=async id=>{const d=await idb();return new Promise(r=>{const q=d.transaction('f').objectStore('f').get(id);q.onsuccess=()=>r(q.result)})};
+const fdel=async id=>{const d=await idb();d.transaction('f','readwrite').objectStore('f').delete(id)};
+const readFile=f=>new Promise(res=>{const r=new FileReader();r.onload=()=>{if(!f.type.startsWith('image/'))return res({name:f.name,url:r.result});
+ const im=new Image();im.onload=()=>{const m=1600,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res({name:f.name,url:c.toDataURL('image/jpeg',.82)})};im.src=r.result};r.readAsDataURL(f)});
+async function showFile(id){const f=await fget(id);if(!f)return alert('Nessun file');const w=window.open();w.document.write(f.url.startsWith('data:image')?`<img src="${f.url}" style="max-width:100%">`:`<iframe src="${f.url}" style="width:100%;height:98vh;border:0"></iframe>`)}
+
+/* ============ cassetti generici ============ */
+const AL=[{v:22,t:'22%'},{v:10,t:'10%'},{v:5,t:'5%'},{v:4,t:'4%'},{v:0,t:'0% / esente'}];
+const S={
+ acquisti:{t:'Archivio acquisti',ic:'🛒',file:1,fields:[['data','Data','date'],['fornitore','Fornitore','text'],['numdoc','N° documento','text'],['descr','Descrizione','text','w2'],['cat','Categoria','text'],['imp','Imponibile €','number'],['aliq','Aliquota IVA','sel',AL],['pag','Pagamento','sel',['Da pagare','Pagato']]],iva:1,cols:['data','fornitore','numdoc','descr','imp','iva','tot','pag']},
+ bolleRic:{t:'Archivio bolle (ricevute)',ic:'📦',file:1,fields:[['data','Data','date'],['fornitore','Fornitore','text'],['numdoc','N° bolla / DDT','text'],['note','Note / merce','textarea','wf']],cols:['data','fornitore','numdoc','note']},
+ listino:{t:'Prezzi di acquisto e listino',ic:'🏷️',file:1,fields:[['art','Articolo','text','w2'],['cod','Codice','text'],['um','Unità','text'],['fornitore','Fornitore','text'],['bolla','Da bolla','bolla'],['data','Data prezzo','date'],['pacq','Prezzo acquisto €','number'],['ric','Ricarico %','number'],['pven','Prezzo vendita € (vuoto=calcolato)','number'],['aliq','IVA vendita','sel',AL]],cols:['art','cod','fornitore','data','pacq','ric','pven']},
+ speseGen:{t:'Spese generiche',ic:'🧾',file:1,fields:[['data','Data','date'],['fornitore','Fornitore','text'],['descr','Descrizione','text','w2'],['cat','Categoria (affitto, utenze…)','text'],['imp','Imponibile €','number'],['aliq','Aliquota IVA','sel',AL],['detr','IVA detraibile %','number'],['pag','Pagamento','sel',['Da pagare','Pagato']]],iva:1,cols:['data','fornitore','descr','cat','imp','iva','tot']},
+ guadagni:{t:'Guadagno personale a giornata',ic:'💰',file:0,fields:[['data','Giorno','date'],['descr','Lavoro / cliente','text','w2'],['ricavo','Incasso del giorno €','number'],['costi','Costi del giorno €','number'],['note','Note','text','wf']],cols:['data','descr','ricavo','costi','tot','note']},
+ speseVarie:{t:'Spese varie ed eventuali',ic:'🧩',file:1,fields:[['data','Data','date'],['descr','Descrizione','text','w2'],['cat','Categoria','text'],['tot','Importo €','number'],['pag','Pagamento','sel',['Pagato','Da pagare']],['note','Note','text','wf']],cols:['data','descr','cat','tot','pag','note']},
+ spesePers:{t:'Spese personali',ic:'👤',file:1,fields:[['data','Data','date'],['descr','Descrizione','text','w2'],['cat','Categoria','text'],['tot','Importo €','number'],['note','Note','text']],cols:['data','descr','cat','tot','note']}
+};
+const LBL={data:'Data',fornitore:'Fornitore',numdoc:'N° doc',descr:'Descrizione',imp:'Imponibile',iva:'IVA',tot:'Totale',pag:'Pagamento',note:'Note',art:'Articolo',cod:'Codice',pacq:'Acquisto',ric:'Ricarico %',pven:'Vendita',cat:'Categoria'};
+LBL.ricavo='Incasso';LBL.costi='Costi';
+const MON=new Set(['imp','iva','tot','pacq','pven','ricavo','costi']);
+function calc(k,r){if(S[k].iva){r.imp=num(r.imp);r.aliq=num(r.aliq);r.iva=r2(r.imp*r.aliq/100);r.tot=r2(r.imp+r.iva);if(k==='speseGen'&&(r.detr===''||r.detr==null))r.detr=100}
+ if(k==='listino'){r.pacq=num(r.pacq);r.ric=num(r.ric);if(!num(r.pven))r.pven=r2(r.pacq*(1+r.ric/100));else r.pven=num(r.pven)}
+ if(k==='spesePers'||k==='speseVarie')r.tot=num(r.tot);
+ if(k==='guadagni'){r.ricavo=num(r.ricavo);r.costi=num(r.costi);r.tot=r2(r.ricavo-r.costi)}}
+function fieldHTML(f,v,k){const[n,l,t,o]=f;let h;
+ if(t==='sel'){const opts=(Array.isArray(o)?o:[]).map(x=>typeof x==='object'?x:{v:x,t:x});h=`<select name="${n}">${opts.map(x=>`<option value="${esc(x.v)}" ${String(v)===String(x.v)?'selected':''}>${esc(x.t)}</option>`).join('')}</select>`}
+ else if(t==='bolla')h=`<select name="${n}"><option value="">—</option>${DB.bolleRic.map(b=>`<option value="${b.id}" ${v===b.id?'selected':''}>${esc((b.numdoc||'')+' '+(b.fornitore||'')+' '+fdate(b.data))}</option>`).join('')}</select>`;
+ else if(t==='textarea')h=`<textarea name="${n}" rows="3">${esc(v)}</textarea>`;
+ else h=`<input name="${n}" type="${t==='number'?'text':t}" inputmode="${t==='number'?'decimal':'text'}" value="${esc(v)}">`;
+ return `<div class="${(typeof o==='string'?o:'')||((f[4])||'')}"><label>${l}</label>${h}</div>`}
+function cls(f){return f[3]&&typeof f[3]==='string'?f[3]:''}
+function genView(k){const s=S[k],rows=DB[k];
+ const q=(window._q||'').toLowerCase(),list=rows.filter(r=>!q||JSON.stringify(r).toLowerCase().includes(q)).sort((a,b)=>(b.data||'').localeCompare(a.data||''));
+ const tot=list.reduce((a,r)=>a+num(r.tot||r.imp||0),0);
+ let kp='';if(k==='guadagni'){const t0=oggi(),sm=f=>r2(rows.filter(f).reduce((a,r)=>a+num(r.tot),0)),mese=t0.slice(0,7),giorni=new Set(rows.filter(r=>(r.data||'').startsWith(t0.slice(0,4))).map(r=>r.data)).size;
+  kp=`<div class="kp"><div><span>Oggi</span><b>${eur(sm(r=>r.data===t0))}</b></div><div><span>Questo mese</span><b>${eur(sm(r=>(r.data||'').startsWith(mese)))}</b></div><div><span>Quest'anno</span><b>${eur(sm(r=>(r.data||'').startsWith(t0.slice(0,4))))}</b></div><div><span>Media per giornata lavorata</span><b>${eur(giorni?sm(r=>(r.data||'').startsWith(t0.slice(0,4)))/giorni:0)}</b></div></div>`}
+ $('#main').innerHTML=`<h2 class="t">${s.ic} ${s.t}</h2>${kp}<div class="bar"><button id="add">+ Nuovo</button>${k==='listino'?'<button class="g" id="bulk">Incolla più righe da bolla</button>':''}<input id="q" placeholder="Cerca…" style="max-width:260px" value="${esc(window._q||'')}"><span class="mu">${list.length} voci${k!=='bolleRic'&&k!=='listino'?' · totale '+eur(tot):''}</span></div>
+ <div class="card tw"><table><tr>${s.cols.map(c=>`<th class="${MON.has(c)?'n':''}">${LBL[c]||c}</th>`).join('')}<th>File</th><th></th></tr>
+ ${list.map(r=>`<tr>${s.cols.map(c=>`<td class="${MON.has(c)?'n':''}">${c==='data'?fdate(r[c]):MON.has(c)?eur(r[c]):esc(r[c])}</td>`).join('')}<td>${r.fileId?`<a href="#" data-f="${r.fileId}">📎 apri</a>`:''}</td><td class="n"><button class="s g" data-e="${r.id}">Modifica</button> <button class="s d" data-d="${r.id}">✕</button></td></tr>`).join('')||`<tr><td colspan="${s.cols.length+2}" class="mu">Cassetto vuoto.</td></tr>`}</table></div>`;
+ $('#q').oninput=e=>{window._q=e.target.value;genView(k);$('#q').focus();$('#q').setSelectionRange(99,99)};
+ $('#add').onclick=()=>genForm(k);if($('#bulk'))$('#bulk').onclick=()=>bulkListino();
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>genForm(k,rows.find(r=>r.id===b.dataset.e)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare la voce?')){const r=rows.find(r=>r.id===b.dataset.d);if(r.fileId)fdel(r.fileId);DB[k]=rows.filter(x=>x.id!==r.id);save();genView(k)}});
+ document.querySelectorAll('[data-f]').forEach(a=>a.onclick=e=>{e.preventDefault();showFile(a.dataset.f)})}
+function genForm(k,rec){const s=S[k],r=rec||{data:oggi(),aliq:22,detr:100,pag:'Pagato',um:'pz',ric:30};
+ openDlg(`<h3>${s.t} – ${rec?'modifica':'nuovo'}</h3><form id="f"><div class="grid">${s.fields.map(f=>fieldHTML([f[0],f[1],f[2],f[3]],r[f[0]],k).replace(/^<div class="[^"]*"/,`<div class="${cls(f)}"`)).join('')}
+ <div class="wf"><label>Allega foto o file (PDF/immagine) – da fotocamera o archivio</label><input type="file" name="file" accept="image/*,application/pdf">${r.fileId?'<span class="mu">già presente un allegato (caricane un altro per sostituirlo)</span>':''}</div></div>
+ <div class="bar" style="margin-top:12px"><button>Salva</button><button type="button" class="g" onclick="dlg.close()">Annulla</button></div></form>`);
+ $('#f').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),o=rec||{id:uid()};
+  s.fields.forEach(f=>o[f[0]]=fd.get(f[0]));const file=fd.get('file');
+  if(file&&file.size){if(o.fileId)await fdel(o.fileId);o.fileId=uid();await fput(o.fileId,await readFile(file))}
+  calc(k,o);if(!rec)DB[k].push(o);save();dlg.close();genView(k)}}
+function bulkListino(){openDlg(`<h3>Più righe da bolla</h3><p class="note">Una riga per articolo: <b>articolo ; prezzo acquisto ; ricarico % (facoltativo)</b>. Es. <i>Vite M6 ; 0,12 ; 40</i></p>
+ <div class="grid"><div><label>Fornitore</label><input id="bf"></div><div><label>Data</label><input id="bd" type="date" value="${oggi()}"></div><div><label>Ricarico % predefinito</label><input id="br" value="30"></div></div>
+ <textarea id="bt" rows="8" style="margin-top:10px"></textarea><div class="bar" style="margin-top:10px"><button id="bs">Aggiungi al listino</button><button class="g" onclick="dlg.close()">Annulla</button></div>`);
+ $('#bs').onclick=()=>{$('#bt').value.split('\n').map(l=>l.trim()).filter(Boolean).forEach(l=>{const p=l.split(';');const o={id:uid(),art:p[0].trim(),um:'pz',fornitore:$('#bf').value,data:$('#bd').value,pacq:p[1],ric:p[2]||$('#br').value,aliq:22};calc('listino',o);DB.listino.push(o)});save();dlg.close();genView('listino')}}
+function openDlg(h){const d=$('#dlg');d.innerHTML=h;if(!d.open)d.showModal()}
+
+/* ============ documenti (bolla, preventivo, fattura) ============ */
+const nextNum=(arr,anno)=>{const m=arr.filter(d=>d.anno===anno).reduce((a,d)=>Math.max(a,d.prog),0);return m+1};
+const totRighe=(righe)=>{let imp=0,iva=0,esente=0;righe.forEach(r=>{const t=r2(num(r.qta)*num(r.prezzo)*(1-num(r.sc)/100));imp+=t;iva+=t*num(r.aliq)/100;if(num(r.aliq)===0)esente+=t});return{imp:r2(imp),iva:r2(iva),esente:r2(esente)}};
+const DOC={
+ bolleEm:{t:'Bolla di accompagnamento',ic:'🚚',pre:'DDT',ex:[['dest','Destinatario','text','w2'],['indDest','Indirizzo destinatario','text','w2'],['luogo','Luogo di destinazione','text','w2'],['causale','Causale trasporto','sel',['Vendita','Conto lavorazione','Reso','Conto visione','Omaggio','Trasferimento']],['trasp','Trasporto a cura','sel',['Mittente','Destinatario','Vettore']],['colli','N° colli','text'],['peso','Peso kg','text'],['aspetto','Aspetto esteriore','text']],prezzi:0},
+ preventivi:{t:'Preventivo',ic:'📝',pre:'PREV',ex:[['dest','Cliente','text','w2'],['indDest','Indirizzo / P.IVA','text','w2'],['valid','Valido fino al','date'],['pagam','Condizioni pagamento','text','w2'],['oggetto','Oggetto','text','wf']],prezzi:1,listino:1},
+ fatture:{t:'Fattura',ic:'💶',pre:'FT',ex:[['dest','Cliente','text','w2'],['indDest','Indirizzo','text','w2'],['piva','P.IVA / Cod. fiscale','text'],['sdi','Codice SDI / PEC','text'],['scad','Scadenza','date'],['pagam','Modalità pagamento','text','w2'],['stato','Stato','sel',['Emessa','Pagata','Annullata']]],prezzi:1,listino:1}
+};
+function docView(k){const d=DOC[k],rows=[...DB[k]].sort((a,b)=>b.anno-a.anno||b.prog-a.prog);
+ $('#main').innerHTML=`<h2 class="t">${d.ic} ${d.t==='Fattura'?'Emissione fatture':d.t==='Preventivo'?'Emissione preventivi':'Emissione bolla di accompagnamento'}</h2>
+ <div class="bar"><button id="add">+ Nuov${k==='fatture'?'a fattura':k==='preventivi'?'o preventivo':'a bolla'}</button>${k==='fatture'?'<span class="mu">Numerazione progressiva anno per anno (es. 1/'+new Date().getFullYear()+'). Le fatture non si cancellano: si annullano.</span>':''}</div>
+ <div class="card tw"><table><tr><th>N°</th><th>Data</th><th>${k==='fatture'?'Cliente':'Destinatario'}</th>${d.prezzi?'<th class="n">Totale</th>':''}${k==='fatture'?'<th>Stato</th>':''}<th></th></tr>
+ ${rows.map(r=>{const t=docTot(r);return `<tr><td><b>${r.prog}/${r.anno}</b></td><td>${fdate(r.data)}</td><td>${esc(r.dest)}</td>${d.prezzi?`<td class="n">${eur(t.tot)}</td>`:''}${k==='fatture'?`<td><span class="tag ${r.stato==='Pagata'?'ok':r.stato==='Annullata'?'er':''}">${r.stato}</span></td>`:''}<td class="n"><button class="s g" data-p="${r.id}">Stampa</button> <button class="s g" data-e="${r.id}">${k==='fatture'?'Apri':'Modifica'}</button>${k==='preventivi'?` <button class="s g" data-c="${r.id}">→ Fattura</button>`:''}${k==='fatture'?'':` <button class="s d" data-d="${r.id}">✕</button>`}</td></tr>`}).join('')||'<tr><td colspan="6" class="mu">Nessun documento emesso.</td></tr>'}</table></div>`;
+ $('#add').onclick=()=>docForm(k);
+ document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>docForm(k,DB[k].find(r=>r.id===b.dataset.e)));
+ document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>printDoc(k,DB[k].find(r=>r.id===b.dataset.p)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare?')){DB[k]=DB[k].filter(r=>r.id!==b.dataset.d);save();docView(k)}});
+ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const p=DB.preventivi.find(r=>r.id===b.dataset.c);docForm('fatture',null,{dest:p.dest,indDest:p.indDest,pagam:p.pagam,righe:JSON.parse(JSON.stringify(p.righe))});go('fatture',true)})}
+function docTot(r){const t=totRighe(r.righe||[]);let bollo=0;if(r.bollo)bollo=DB.params.bollo;return{...t,bollo,tot:r2(t.imp+t.iva+bollo)}}
+function rigaHTML(r,d,i){return `<tr data-i="${i}"><td style="min-width:220px"><input class="rd" list="lst" value="${esc(r.desc)}" placeholder="descrizione (o scegli dal listino)"></td><td><input class="rq" value="${esc(r.qta)}" style="width:70px"></td><td><input class="ru" value="${esc(r.um||'pz')}" style="width:56px"></td>${d.prezzi?`<td><input class="rp" value="${esc(r.prezzo)}" style="width:90px"></td><td><input class="rs" value="${esc(r.sc||0)}" style="width:55px"></td><td><select class="ra">${AL.map(a=>`<option value="${a.v}" ${num(r.aliq)===a.v?'selected':''}>${a.t}</option>`).join('')}</select></td>`:''}<td><button type="button" class="s d rx">✕</button></td></tr>`}
+function docForm(k,rec,pre){const d=DOC[k],anno=new Date().getFullYear();
+ const r=rec||Object.assign({data:oggi(),righe:[{desc:'',qta:1,um:'pz',prezzo:'',sc:0,aliq:22}],stato:'Emessa',causale:'Vendita',trasp:'Mittente',valid:new Date(Date.now()+30*864e5).toISOString().slice(0,10),pagam:'Bonifico 30 gg',bollo:false},pre||{});
+ const locked=k==='fatture'&&rec&&rec.stato==='Annullata';
+ openDlg(`<h3>${d.t} ${rec?rec.prog+'/'+rec.anno:'(nuov'+(k==='bolleEm'?'a':'o')+')'}</h3><form id="f"><div class="grid"><div><label>Data</label><input name="data" type="date" value="${r.data}"></div>
+ ${d.ex.map(f=>fieldHTML(f,r[f[0]],k).replace(/^<div class="[^"]*"/,`<div class="${cls(f)}"`)).join('')}</div>
+ <h4>Righe${d.listino?' <span class="mu" style="font-weight:400">– scrivi o scegli un articolo del listino prezzi caricato; non è obbligatorio</span>':''}</h4>
+ <datalist id="lst">${DB.listino.map(l=>`<option value="${esc(l.art)}">${eur(l.pven)}</option>`).join('')}</datalist>
+ <div class="tw"><table id="rt"><tr><th>Descrizione</th><th>Q.tà</th><th>UM</th>${d.prezzi?'<th>Prezzo €</th><th>Sc.%</th><th>IVA</th>':''}<th></th></tr></table></div>
+ <div class="bar" style="margin-top:8px"><button type="button" class="g" id="ar">+ Riga</button>${k==='fatture'?`<label style="display:inline-flex;gap:6px;align-items:center;margin:0"><input type="checkbox" name="bollo" style="width:auto" ${r.bollo?'checked':''}> Marca da bollo ${eur(DB.params.bollo)} (operazioni esenti > ${eur(DB.params.bolloSoglia)})</label>`:''}</div>
+ <div id="tt" class="kp"></div><div><label>Note</label><textarea name="note" rows="2">${esc(r.note)}</textarea></div>
+ <div class="bar" style="margin-top:12px">${locked?'':'<button>Salva</button>'}<button type="button" class="g" onclick="dlg.close()">Chiudi</button></div></form>`);
+ const rt=$('#rt'),rows=[...r.righe.map(x=>({...x}))];
+ const draw=()=>{rt.querySelectorAll('tr[data-i]').forEach(x=>x.remove());rows.forEach((x,i)=>rt.insertAdjacentHTML('beforeend',rigaHTML(x,d,i)));tot()};
+ const tot=()=>{if(!d.prezzi){$('#tt').innerHTML='';return}const t=totRighe(rows);let b=0;const bc=$('#f').bollo;if(bc&&bc.checked)b=DB.params.bollo;
+  const costo=rows.reduce((a,x)=>{const l=DB.listino.find(l=>l.art&&l.art.toLowerCase()===String(x.desc).toLowerCase());return a+(l?num(x.qta)*num(l.pacq):0)},0);
+  $('#tt').innerHTML=`<div><span>Imponibile</span><b>${eur(t.imp)}</b></div><div><span>IVA</span><b>${eur(t.iva)}</b></div>${b?`<div><span>Bollo</span><b>${eur(b)}</b></div>`:''}<div><span>Totale</span><b>${eur(t.imp+t.iva+b)}</b></div>${k==='preventivi'&&costo?`<div><span>Margine su costi noti</span><b>${eur(t.imp-costo)}</b></div>`:''}`};
+ rt.oninput=e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const x=rows[tr.dataset.i],c=e.target.className;
+  if(c==='rd'){x.desc=e.target.value;const l=d.listino&&DB.listino.find(l=>l.art===x.desc);if(l){x.prezzo=l.pven;x.um=l.um||'pz';x.aliq=l.aliq;draw()}}
+  else if(c==='rq')x.qta=e.target.value;else if(c==='ru')x.um=e.target.value;else if(c==='rp')x.prezzo=e.target.value;else if(c==='rs')x.sc=e.target.value;else if(c==='ra')x.aliq=e.target.value;tot()};
+ rt.onclick=e=>{if(e.target.classList.contains('rx')){rows.splice(e.target.closest('tr').dataset.i,1);draw()}};
+ $('#ar').onclick=()=>{rows.push({desc:'',qta:1,um:'pz',prezzo:'',sc:0,aliq:22});draw()};
+ draw();if($('#f').bollo)$('#f').bollo.onchange=tot;
+ $('#f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),o=rec||{id:uid()};o.data=fd.get('data');d.ex.forEach(f=>o[f[0]]=fd.get(f[0]));o.note=fd.get('note');o.bollo=!!fd.get('bollo');
+  o.righe=rows.filter(x=>x.desc||num(x.prezzo));
+  if(!rec){o.anno=+o.data.slice(0,4)||anno;o.prog=nextNum(DB[k],o.anno);DB[k].push(o)}save();dlg.close();docView(k)}}
+function printCSS(){return 'body{font:13px/1.4 Arial,sans-serif;color:#000;margin:24px}table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid #bbb;padding:5px 6px;text-align:left}th{background:#eee}.n{text-align:right}.h{display:flex;justify-content:space-between;margin-bottom:18px}.b{border:1px solid #999;padding:8px;margin-bottom:10px}h1{margin:0 0 4px;font-size:22px}'}
+function printDoc(k,r){const d=DOC[k],a=DB.azienda,t=docTot(r);
+ const ex=d.ex.filter(f=>!['dest','indDest','stato'].includes(f[0])&&r[f[0]]).map(f=>`<div><b>${f[1]}:</b> ${esc(f[2]==='date'?fdate(r[f[0]]):r[f[0]])}</div>`).join('');
+ const html=`<html><head><meta charset="utf-8"><title>${d.t} ${r.prog}-${r.anno}</title><style>${printCSS()}</style></head><body>
+ <div class="h"><div><b style="font-size:16px">${esc(a.nome||'La tua azienda')}</b><br>${esc(a.indirizzo)}<br>P.IVA ${esc(a.piva)} ${a.cf?'· C.F. '+esc(a.cf):''}<br>${esc(a.tel)} ${esc(a.email)}</div>
+ <div style="text-align:right"><h1>${d.t.toUpperCase()}${r.stato==='Annullata'?' (ANNULLATA)':''}</h1>N° <b>${r.prog}/${r.anno}</b><br>Data ${fdate(r.data)}</div></div>
+ <div class="b"><b>${k==='fatture'?'Cliente':'Destinatario'}</b><br>${esc(r.dest)}<br>${esc(r.indDest)}${r.piva?'<br>P.IVA/CF: '+esc(r.piva):''}${r.sdi?'<br>SDI/PEC: '+esc(r.sdi):''}</div>
+ ${r.oggetto?`<p><b>Oggetto:</b> ${esc(r.oggetto)}</p>`:''}<div class="b" style="display:grid;grid-template-columns:1fr 1fr;gap:4px">${ex}</div>
+ <table><tr><th>Descrizione</th><th class="n">Q.tà</th><th>UM</th>${d.prezzi?'<th class="n">Prezzo</th><th class="n">Sc.%</th><th class="n">IVA</th><th class="n">Importo</th>':''}</tr>
+ ${r.righe.map(x=>`<tr><td>${esc(x.desc)}</td><td class="n">${esc(x.qta)}</td><td>${esc(x.um)}</td>${d.prezzi?`<td class="n">${eur(num(x.prezzo))}</td><td class="n">${num(x.sc)||''}</td><td class="n">${num(x.aliq)}%</td><td class="n">${eur(num(x.qta)*num(x.prezzo)*(1-num(x.sc)/100))}</td>`:''}</tr>`).join('')}</table>
+ ${d.prezzi?`<table style="width:260px;margin:14px 0 0 auto"><tr><td>Imponibile</td><td class="n">${eur(t.imp)}</td></tr><tr><td>IVA</td><td class="n">${eur(t.iva)}</td></tr>${t.bollo?`<tr><td>Bollo</td><td class="n">${eur(t.bollo)}</td></tr>`:''}<tr><td><b>TOTALE</b></td><td class="n"><b>${eur(t.tot)}</b></td></tr></table>`:'<p style="margin-top:50px">Firma mittente ________________ &nbsp; Firma vettore ________________ &nbsp; Firma destinatario ________________</p>'}
+ ${r.note?`<p><b>Note:</b> ${esc(r.note)}</p>`:''}${k==='fatture'?`<p>${a.iban?'IBAN: '+esc(a.iban):''}</p>`:''}${k==='fatture'&&t.esente?'<p style="font-size:11px">Operazioni a IVA 0% / esenti: indicare il riferimento normativo (natura IVA) nelle note.</p>':''}</body></html>`;
+ const w=window.open('','_blank');w.document.write(html);w.document.close();trDoc(w.document);setTimeout(()=>w.print(),300)}
+
+/* ============ IVA ============ */
+const ivaAcq=r=>r2(num(r.iva)*(r.detr===undefined||r.detr===''?100:num(r.detr))/100);
+function periodo(v){const[y,p]=v.split('-');const f=(m1,m2)=>[`${y}-${String(m1).padStart(2,'0')}-01`,`${y}-${String(m2).padStart(2,'0')}-31`];
+ if(p==='Y')return f(1,12);if(p[0]==='Q'){const q=+p[1];return f(q*3-2,q*3)}return f(+p,+p)}
+function periodSel(sel){const y=new Date().getFullYear();let o='';for(let a=y;a>=y-3;a--){o+=`<option value="${a}-Y">${a} – anno intero</option>`;for(let q=4;q>=1;q--)o+=`<option value="${a}-Q${q}">${a} – ${q}° trimestre</option>`;for(let m=12;m>=1;m--)o+=`<option value="${a}-${m}">${a} – ${MESI[m-1]}</option>`}
+ return `<select id="per" style="max-width:260px">${o.replace(`value="${sel}"`,`value="${sel}" selected`)}</select>`}
+function ivaCalc(per){const[da,a]=periodo(per),inP=d=>d>=da&&d<=a;
+ const ing=[...DB.acquisti.map(x=>({...x,src:'Acquisto'})),...DB.speseGen.map(x=>({...x,src:'Spesa generica'}))].filter(x=>inP(x.data||''));
+ const usc=DB.fatture.filter(f=>f.stato!=='Annullata'&&inP(f.data));
+ const vIn=r2(ing.reduce((s,x)=>s+ivaAcq(x),0)),vOut=r2(usc.reduce((s,f)=>s+docTot(f).iva,0));
+ return{ing,usc,vIn,vOut,saldo:r2(vOut-vIn),da,a}}
+function ivaView(mode){const per=window._per||`${new Date().getFullYear()}-Q${Math.ceil((new Date().getMonth()+1)/3)}`;window._per=per;const c=ivaCalc(per);
+ const tit={riep:'🧮 IVA – liquidazione',ing:'⬇️ IVA pagata in ingresso',usc:'⬆️ IVA da pagare (fatture emesse)'}[mode];
+ let body='';
+ if(mode==='riep'){const vers=DB.versamenti.filter(v=>v.per===per);const pagato=vers.reduce((s,v)=>s+num(v.imp),0);
+  body=`<div class="kp"><div><span>IVA a debito (fatture emesse)</span><b>${eur(c.vOut)}</b></div><div><span>IVA a credito (acquisti e spese)</span><b>${eur(c.vIn)}</b></div><div><span>${c.saldo>=0?'IVA da versare':'IVA a credito'}</span><b class="${c.saldo>=0?'er':'ok'}">${eur(Math.abs(c.saldo))}</b></div><div><span>Già versata nel periodo</span><b>${eur(pagato)}</b></div><div><span>Residuo da versare</span><b>${eur(Math.max(0,c.saldo-pagato))}</b></div></div>
+  <div class="card"><h4 style="margin-top:0">Versamenti registrati</h4><table>${vers.map(v=>`<tr><td>${fdate(v.data)}</td><td>${esc(v.nota)}</td><td class="n">${eur(v.imp)}</td><td class="n"><button class="s d" data-vd="${v.id}">✕</button></td></tr>`).join('')||'<tr><td class="mu">Nessun versamento.</td></tr>'}</table>
+  <div class="bar" style="margin-top:10px"><input id="vd" type="date" value="${oggi()}" style="max-width:160px"><input id="vi" placeholder="Importo €" style="max-width:130px"><input id="vn" placeholder="Nota (F24, codice tributo 6001…)" style="max-width:300px"><button id="va">Registra versamento</button></div></div>
+  <p class="note">Liquidazione indicativa su base data documento. Scadenze IT: mensile entro il 16 del mese successivo; trimestrale entro il 16 del secondo mese dopo il trimestre (IV trim. entro il 16 marzo con dichiarazione annuale); contribuenti trimestrali: maggiorazione 1% (art. 7 DPR 542/1999). Verifica sempre con il commercialista.</p>`}
+ else if(mode==='ing'){body=`<div class="kp"><div><span>Totale IVA in ingresso (detraibile)</span><b>${eur(c.vIn)}</b></div></div><div class="card tw"><table><tr><th>Data</th><th>Origine</th><th>Fornitore</th><th>Descrizione</th><th class="n">Imponibile</th><th class="n">IVA</th><th class="n">Detraibile</th></tr>${c.ing.sort((a,b)=>a.data.localeCompare(b.data)).map(x=>`<tr><td>${fdate(x.data)}</td><td>${x.src}</td><td>${esc(x.fornitore)}</td><td>${esc(x.descr)}</td><td class="n">${eur(x.imp)}</td><td class="n">${eur(x.iva)}</td><td class="n">${eur(ivaAcq(x))}</td></tr>`).join('')||'<tr><td colspan="7" class="mu">Nessun acquisto nel periodo.</td></tr>'}</table></div><p class="note">Si alimenta da “Archivio acquisti” e “Spese generiche” (IVA detraibile % modificabile per ogni spesa). Le spese personali sono escluse.</p>`}
+ else{body=`<div class="kp"><div><span>IVA sulle fatture emesse</span><b>${eur(c.vOut)}</b></div></div><div class="card tw"><table><tr><th>Fattura</th><th>Data</th><th>Cliente</th><th class="n">Imponibile</th><th class="n">IVA</th><th>Stato</th></tr>${c.usc.map(f=>{const t=docTot(f);return `<tr><td>${f.prog}/${f.anno}</td><td>${fdate(f.data)}</td><td>${esc(f.dest)}</td><td class="n">${eur(t.imp)}</td><td class="n">${eur(t.iva)}</td><td>${f.stato}</td></tr>`}).join('')||'<tr><td colspan="6" class="mu">Nessuna fattura nel periodo.</td></tr>'}</table></div>`}
+ $('#main').innerHTML=`<h2 class="t">${tit}</h2><div class="bar">${periodSel(per)}</div>${body}`;
+ $('#per').onchange=e=>{window._per=e.target.value;ivaView(mode)};
+ if($('#va'))$('#va').onclick=()=>{if(!num($('#vi').value))return;DB.versamenti.push({id:uid(),per,data:$('#vd').value,imp:num($('#vi').value),nota:$('#vn').value});save();ivaView(mode)};
+ document.querySelectorAll('[data-vd]').forEach(b=>b.onclick=()=>{DB.versamenti=DB.versamenti.filter(v=>v.id!==b.dataset.vd);save();ivaView(mode)})}
+
+/* ============ dipendenti e giornate ============ */
+const TIPI={L:'Lavoro',S:'Straordinario',F:'Ferie',M:'Malattia',P:'Permesso retribuito',N:'Permesso non retribuito',A:'Assente/festivo'};
+function dipView(){const rows=DB.dipendenti;
+ $('#main').innerHTML=`<h2 class="t">👥 Dipendenti e contratti</h2><div class="bar"><button id="add">+ Nuovo dipendente</button></div><div class="card tw"><table><tr><th>Nome</th><th>Paese</th><th>Contratto</th><th>Livello</th><th class="n">Lordo</th><th></th></tr>${rows.map(d=>`<tr><td>${esc(d.nome)}</td><td>${d.paese}</td><td>${esc(d.ccnl)} – ${esc(d.tipo)}</td><td>${esc(d.livello)}</td><td class="n">${eur(d.lordo)} ${d.paese==='IT'?'/anno':'/mese'}</td><td class="n"><button class="s g" data-e="${d.id}">Modifica</button> <button class="s d" data-d="${d.id}">✕</button></td></tr>`).join('')||'<tr><td class="mu">Nessun dipendente.</td></tr>'}</table></div>`;
+ $('#add').onclick=()=>dipForm();document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>dipForm(rows.find(d=>d.id===b.dataset.e)));
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{if(confirm('Eliminare il dipendente?')){DB.dipendenti=rows.filter(d=>d.id!==b.dataset.d);save();dipView()}})}
+function dipForm(r){r=r||{paese:'IT',tipo:'Tempo indeterminato',mens:13,ore:40,ferie:26,ass:oggi()};
+ const F=[['nome','Nome e cognome','text','w2'],['cf','Cod. fiscale (IT) / BSN (NL)','text'],['paese','Paese contratto','sel',[{v:'IT',t:'Italia'},{v:'NL',t:'Paesi Bassi'}]],['ccnl','CCNL / CAO applicato','text','w2'],['livello','Livello / qualifica / functieschaal','text'],['tipo','Tipo contratto','sel',['Tempo indeterminato','Tempo determinato','Apprendistato','Part-time','Oproepkracht / a chiamata']],['ass','Data assunzione','date'],['ore','Ore settimanali contratto','text'],['lordo','Lordo: annuo (IT) / mensile (NL) €','text'],['mens','Mensilità (IT: 12/13/14)','text'],['ferie','Giorni ferie annui','text'],['addCom','Addizionale comunale % (IT) – vuoto=standard','text'],['pens','Contributo pensione dip. % (NL / previdenza compl. IT)','text'],['coniuge','Coniuge a carico (IT)','sel',[{v:'no',t:'No'},{v:'si',t:'Sì'}]],['figli21','Figli a carico ≥21 anni (IT)','text'],['altri','Altri familiari a carico (IT)','text'],['tabella','Tabella loonheffing (NL)','sel',[{v:'bianca',t:'Witte tabel (con heffingskortingen)'},{v:'verde',t:'Groene tabel (senza kortingen)'}]],['iack','Figlio <12 anni – IACK (NL)','sel',[{v:'no',t:'No'},{v:'si',t:'Sì'}]],['iban','IBAN','text','w2'],['ind','Indirizzo','text','w2']];
+ openDlg(`<h3>Dipendente</h3><form id="f"><div class="grid">${F.map(f=>fieldHTML(f,r[f[0]],'d').replace(/^<div class="[^"]*"/,`<div class="${cls(f)}"`)).join('')}</div><div class="bar" style="margin-top:12px"><button>Salva</button><button type="button" class="g" onclick="dlg.close()">Annulla</button></div></form>`);
+ $('#f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target),o=r.id?r:{id:uid()};F.forEach(f=>o[f[0]]=fd.get(f[0]));o.lordo=num(o.lordo);if(!r.id)DB.dipendenti.push(o);save();dlg.close();dipView()}}
+const gk=(id,d)=>id+'|'+d;
+function giornView(){const dips=DB.dipendenti;const now=new Date(),mm=window._gm||`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;window._gm=mm;const id=window._gd||(dips[0]&&dips[0].id);window._gd=id;
+ if(!dips.length){$('#main').innerHTML='<h2 class="t">🗓️ Giornate dipendenti</h2><div class="card">Inserisci prima un dipendente nel cassetto “Dipendenti e contratti”.</div>';return}
+ const[y,m]=mm.split('-').map(Number),nd=new Date(y,m,0).getDate();
+ $('#main').innerHTML=`<h2 class="t">🗓️ Giornate dipendenti</h2><div class="bar"><select id="gd" style="max-width:240px">${dips.map(d=>`<option value="${d.id}" ${d.id===id?'selected':''}>${esc(d.nome)}</option>`).join('')}</select><input id="gm" type="month" value="${mm}" style="max-width:180px"><button class="g" id="gf">Compila feriali 8h</button></div><div id="gt"></div><div class="card tw"><table><tr><th>Giorno</th><th>Tipo</th><th>Ore</th></tr>${Array.from({length:nd},(_,i)=>{const dd=`${mm}-${String(i+1).padStart(2,'0')}`,wd=new Date(dd).getDay(),g=DB.giornate[gk(id,dd)]||{};return `<tr style="${wd%6===0?'background:var(--bg)':''}"><td>${['Dom','Lun','Mar','Mer','Gio','Ven','Sab'][wd]} ${i+1}</td><td><select data-d="${dd}" class="gt"><option value="">—</option>${Object.entries(TIPI).map(([k,v])=>`<option value="${k}" ${g.tipo===k?'selected':''}>${v}</option>`).join('')}</select></td><td><input data-d="${dd}" class="go" value="${g.ore??''}" style="width:80px"></td></tr>`}).join('')}</table></div>`;
+ const sum=()=>{const s=sumGiorn(id,mm);$('#gt').innerHTML=`<div class="kp"><div><span>Ore lavorate</span><b>${s.L}</b></div><div><span>Straordinari</span><b>${s.S}</b></div><div><span>Ferie (gg)</span><b>${s.F}</b></div><div><span>Malattia (gg)</span><b>${s.M}</b></div><div><span>Permessi retr./non retr. (ore)</span><b>${s.P} / ${s.N}</b></div></div>`};sum();
+ $('#gd').onchange=e=>{window._gd=e.target.value;giornView()};$('#gm').onchange=e=>{window._gm=e.target.value;giornView()};
+ $('#gf').onclick=()=>{for(let i=1;i<=nd;i++){const dd=`${mm}-${String(i).padStart(2,'0')}`,wd=new Date(dd).getDay();if(wd%6&&!DB.giornate[gk(id,dd)])DB.giornate[gk(id,dd)]={tipo:'L',ore:8}}save();giornView()};
+ document.querySelectorAll('.gt,.go').forEach(el=>el.onchange=()=>{const dd=el.dataset.d,k=gk(id,dd),g=DB.giornate[k]||{};if(el.className==='gt'){g.tipo=el.value;if(el.value&&g.ore==null)g.ore=8}else g.ore=el.value;if(!g.tipo&&(g.ore===''||g.ore==null))delete DB.giornate[k];else DB.giornate[k]=g;save();giornView()})}
+function sumGiorn(id,mm){const s={L:0,S:0,F:0,M:0,P:0,N:0};for(const k in DB.giornate){if(!k.startsWith(id+'|'+mm))continue;const g=DB.giornate[k],o=num(g.ore);if(g.tipo==='L')s.L+=o;else if(g.tipo==='S')s.S+=o;else if(g.tipo==='F')s.F++;else if(g.tipo==='M')s.M++;else if(g.tipo==='P')s.P+=o;else if(g.tipo==='N')s.N+=o}return s}
+
+/* ============ busta paga ============ */
+const brk=(x,b)=>{let t=0,p=0;for(const[l,a]of b){if(x>p)t+=(Math.min(x,l)-p)*a/100;p=l}return t};
+/* ---- Italia: IRPEF annua con detrazioni, familiari, cuneo fiscale, trattamento integrativo ---- */
+function irpefAnnua(R,d){const P=DB.params,lorda=brk(R,[[P.irpef1Max,P.irpef1],[P.irpef2Max,P.irpef2],[1e12,P.irpef3]]);
+ let dl=0;if(R<=15000)dl=1955;else if(R<=28000)dl=1910+1190*(28000-R)/13000;else if(R<=50000)dl=1910*(50000-R)/22000;
+ let fam=0;if(d.coniuge==='si')fam+=R<=15000?800-110*R/15000:R<=40000?690:R<=80000?690*(80000-R)/40000:0;
+ fam+=num(d.figli21)*Math.max(0,950*(95000-R)/95000)+num(d.altri)*Math.max(0,750*(80000-R)/80000);
+ const det=dl+fam;let imposta=Math.max(0,lorda-det);
+ let ul=0;if(R>20000&&R<=32000)ul=1000;else if(R>32000&&R<=40000)ul=1000*(40000-R)/8000;ul=Math.min(ul,imposta);imposta-=ul;
+ let cun=0;if(R>0&&R<=20000&&lorda>dl)cun=Math.min(R*(R<=8500?7.1:R<=15000?5.3:4.8)/100,R<=8500?603.5:R<=15000?795:960);
+ let integ=0;if(R<=15000&&lorda>dl)integ=1200;else if(R>15000&&R<=28000&&det-lorda>=1200)integ=1200;
+ return{lorda,det,fam,imposta,ul,cun,integ,bonus:cun+integ}}
+const sumAmt=a=>a.reduce((s,v)=>s+v[1],0);
+const yearRuns=(d,mm)=>DB.buste.filter(b=>b.dip===d.id&&b.mm.startsWith(mm.slice(0,4))&&b.mm<mm&&b.p.fisc);
+function payIT(d,mm,o={}){const P=DB.params,g=sumGiorn(d.id,mm),mens=num(d.mens)||13,base=num(d.lordo)/mens,oraria=num(d.lordo)/12/(num(d.ore)*52/12);
+ const strao=r2(g.S*oraria*(1+P.straord/100)),nonRetr=r2(g.N*oraria),ord=r2(base+strao-nonRetr),ext=o.extra?r2(base):0,bon=r2(num(o.bonus)),lordo=r2(ord+ext+bon);
+ const ad=(P.addReg+(d.addCom===''||d.addCom==null?P.addCom:num(d.addCom)))/100,pr=num(d.pens)/100,ip=P.inpsDip/100;
+ const ann=ord*(1-ip-pr)*mens,t=irpefAnnua(ann,d),k=ord>0?lordo/ord:1;
+ const inps=r2(lordo*ip),pens=r2(lordo*pr),irpef=r2(t.imposta/mens*k),add=r2(ann*ad/mens*k),bonusM=r2(t.bonus/mens*k),imp=r2(lordo-inps-pens);
+ const voci=[['Retribuzione ordinaria',base],...(strao?[['Straordinari ('+g.S+' h +'+P.straord+'%)',strao]]:[]),...(nonRetr?[['Permesso non retribuito',-nonRetr]]:[]),...(ext?[['Mensilità aggiuntiva (13ª/14ª)',ext]]:[]),...(bon?[['Bonus / una tantum',bon]]:[])];
+ const tratt=[['Contributi INPS dipendente '+P.inpsDip+'%',-inps],...(pens?[['Previdenza complementare',-pens]]:[]),['IRPEF netta (stima annualizzata)',-irpef],['Addizionali regionale+comunale (stima)',-add]];
+ const agg=[];if(bonusM)agg.push(['Trattamento integrativo / riduzione cuneo fiscale (non imponibile)',bonusM]);
+ const fisc={imp,irpef,add,bonus:bonusM};let warn='';
+ if(o.cong){const pv=yearRuns(d,mm),S=f=>pv.reduce((s,b)=>s+b.p.fisc[f],0)+fisc[f],R=S('imp'),tt=irpefAnnua(R,d);
+  const dI=r2(tt.imposta-S('irpef')),dA=r2(R*ad-S('add')),dB=r2(tt.bonus-S('bonus'));
+  tratt.push(['Conguaglio IRPEF anno (su '+(pv.length+1)+' cedolini)',-dI],['Conguaglio addizionali',-dA]);if(dB)agg.push(['Conguaglio bonus / detrazioni cuneo fiscale',dB]);
+  if(pv.length+1<mens)warn='Conguaglio calcolato su '+(pv.length+1)+' cedolini archiviati su '+mens+' mensilità: archivia tutti i cedolini dell’anno prima del conguaglio.'}
+ const net=r2(lordo+sumAmt(tratt)+sumAmt(agg));
+ return{voci,lordo,tratt,agg,net,fisc,warn,
+  info:[['Imponibile fiscale del cedolino',imp],['Detrazioni annue applicate (lavoro dip. + familiari)',r2(t.det)],['di cui detrazioni familiari a carico',r2(t.fam)],['TFR maturato nel mese ('+P.tfr+'%)',r2(lordo*P.tfr/100)],['Contributi INPS a carico azienda (stima '+P.inpsDatore+'%)',r2(lordo*P.inpsDatore/100)],['Costo azienda stimato',r2(lordo*(1+P.inpsDatore/100+P.tfr/100))]],
+  rif:['Contratto: '+(d.ccnl||'CCNL non indicato')+' – livello '+(d.livello||'n.d.')+' – '+d.tipo,'Libro unico del lavoro e cedolino: art. 39 DL 112/2008 (L. 133/2008); prospetto paga: L. 4/1953','Contratto di lavoro subordinato: artt. 2094 ss. c.c.; D.Lgs. 81/2015 (tipologie contrattuali); D.Lgs. 104/2022 (obblighi informativi)','Retribuzione, tredicesima/quattordicesima: art. 36 Cost. e CCNL applicato; ferie D.Lgs. 66/2003 (min. 4 settimane)','Contributi INPS: L. 335/1995; imposte: DPR 917/1986 (TUIR) artt. 11, 12, 13 (detrazioni lavoro dipendente e familiari a carico)','Ritenute e conguaglio di fine anno: art. 23 DPR 600/1973; riduzione cuneo fiscale e ulteriore detrazione: L. 207/2024 (bilancio 2025) e bilancio 2026; trattamento integrativo: DL 3/2020 (L. 21/2020)','Figli a carico under 21: Assegno unico, D.Lgs. 230/2021 (non in busta paga); TFR: art. 2120 c.c. e L. 297/1982; malattia/maternità: D.Lgs. 151/2001; sicurezza: D.Lgs. 81/2008']}}
+/* ---- Paesi Bassi: tarieven e heffingskortingen 2026 (witte/groene tabel) ---- */
+function nlKort(x,d,P){let ahk=0,ak=0,iack=0;if(d.tabella!=='verde'){ahk=x<=P.ahkStart?P.ahk:Math.max(0,P.ahk-(x-P.ahkStart)*P.ahkAbate/100);
+ const b2=P.ak2base+(P.ak2Max-P.ak1Max)*P.ak2/100;
+ if(x<=P.ak1Max)ak=x*P.ak1/100;else if(x<=P.ak2Max)ak=P.ak2base+(x-P.ak1Max)*P.ak2/100;else if(x<=P.akStart)ak=b2+(x-P.ak2Max)*(P.akMax-b2)/(P.akStart-P.ak2Max);else ak=Math.max(0,P.akMax-(x-P.akStart)*P.akAbate/100);
+ if(d.iack==='si'&&x>=P.iackStart)iack=Math.min(P.iack,(x-P.iackStart)*P.iackPct/100)}
+ return{ahk,ak,iack,tot:ahk+ak+iack}}
+function payNL(d,mm,o={}){const P=DB.params,g=sumGiorn(d.id,mm),lordoM=num(d.lordo),oraria=lordoM/(num(d.ore)*52/12);
+ const strao=r2(g.S*oraria*(1+P.straord/100)),nonRetr=r2(g.N*oraria),ord=r2(lordoM+strao-nonRetr),vgAnn=r2(lordoM*12*P.vakantiegeld/100),vgAcc=r2(ord*P.vakantiegeld/100),vgPay=o.extra?vgAnn:0,bon=r2(num(o.bonus)),bb=r2(vgPay+bon),pens=r2(ord*num(d.pens)/100);
+ const T=x=>brk(x,[[P.nl1Max,P.nl1],[P.nl2Max,P.nl2],[1e12,P.nl3]]),annReg=(ord-pens)*12,kr=nlKort(annReg,d,P);
+ const lh=r2(Math.max(0,T(annReg)-kr.tot)/12),bbTax=bb?r2(T(annReg+bb)-T(annReg)):0,lordo=r2(ord+bb);
+ const voci=[['Bruto maandloon',lordoM],...(strao?[['Overwerk ('+g.S+' u +'+P.straord+'%)',strao]]:[]),...(nonRetr?[['Onbetaald verlof',-nonRetr]]:[]),...(vgPay?[['Uitbetaling vakantiegeld ('+P.vakantiegeld+'%)',vgPay]]:[]),...(bon?[['Bonus / eenmalig',bon]]:[])];
+ const tratt=[...(pens?[['Pensioenpremie werknemer',-pens]]:[]),['Loonheffing – '+(d.tabella==='verde'?'groene tabel (zonder kortingen)':'witte tabel (met heffingskortingen)'),-lh],...(bbTax?[['Loonheffing bijzondere beloning (bijzonder tarief)',-bbTax]]:[])];
+ const fisc={imp:r2(ord-pens+bb),tax:r2(lh+bbTax)};let warn='';
+ if(o.cong){const pv=yearRuns(d,mm),R=pv.reduce((s,b)=>s+b.p.fisc.imp,0)+fisc.imp,W=pv.reduce((s,b)=>s+b.p.fisc.tax,0)+fisc.tax,real=Math.max(0,T(R)-nlKort(R,d,P).tot),dl=r2(real-W);
+  tratt.push(['Herrekening loonheffing jaar (op '+(pv.length+1)+' loonstroken)',-dl]);if(pv.length+1<12)warn='Herrekening gebaseerd op '+(pv.length+1)+' gearchiveerde loonstroken van 12: archivia tutte le buste dell’anno prima della ricalcolazione.'}
+ const net=r2(lordo+sumAmt(tratt));
+ return{voci,lordo,tratt,agg:[],net,fisc,warn,
+  info:[['Heffingskortingen applicate (algemene + arbeidskorting'+(kr.iack?' + IACK':'')+') su base annua',r2(kr.tot)],['Vakantiegeld maturato nel mese ('+P.vakantiegeld+'%) – da pagare a maggio/giugno',vgAcc],['Werkgeversheffing Zvw (stima '+P.zvw+'%)',r2(lordo*P.zvw/100)],['Premie WW/WIA datore (stima '+P.wwDatore+'%)',r2(lordo*P.wwDatore/100)],['Costo azienda stimato (senza pensione datore)',r2(lordo*(1+P.zvw/100+P.wwDatore/100)+vgAcc)]],
+  rif:['Contratto: '+(d.ccnl||'CAO non indicato')+' – '+(d.livello||'functie n.d.')+' – '+d.tipo,'Arbeidsovereenkomst: Burgerlijk Wetboek Boek 7, titel 10 (art. 7:610 e ss.)','Loonstrook (specificatie): art. 7:626 BW; salario minimo: Wet minimumloon en minimumvakantiebijslag (WML)','Loonheffing, tarieven e heffingskortingen 2026: Wet op de loonbelasting 1964 / Wet inkomstenbelasting 2001 (box 1); witte e groene tabel: Handboek Loonheffingen (Belastingdienst)','Bijzondere beloningen (vakantiegeld, bonus): bijzonder tarief – Handboek Loonheffingen','Vakantiegeld ≥ 8% (WML) e ferie legali 4× ore settimanali: art. 7:634 BW','Premi: Zvw, WW (Werkloosheidswet), WIA, Ziektewet; malattia: art. 7:629 BW (70% fino a 104 settimane, Wet verbetering poortwachter); Wet flexibel werken; Wet arbeid en zorg']}}
+function bustaOpts(mm){const o=window._bo=window._bo||{};if(o._a!==mm){o.cong=+mm.slice(5)===12;o._a=mm;o.extra=false;o.bonus=''}return o}
+function bustaView(){const dips=DB.dipendenti,now=new Date(),mm=window._bm||`${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;window._bm=mm;const id=window._bd||(dips[0]&&dips[0].id);window._bd=id;
+ if(!dips.length){$('#main').innerHTML='<h2 class="t">💼 Buste paga</h2><div class="card">Inserisci prima un dipendente nel cassetto “Dipendenti e contratti”.</div>';return}
+ const d=dips.find(x=>x.id===id)||dips[0],o=bustaOpts(mm),IT=d.paese==='IT',p=(IT?payIT:payNL)(d,mm,o);const m=+mm.slice(5);
+ const arch=DB.buste.filter(b=>b.dip===d.id).sort((a,b)=>b.mm.localeCompare(a.mm));
+ $('#main').innerHTML=`<h2 class="t">💼 Emissione busta paga</h2><div class="bar"><select id="bd" style="max-width:240px">${dips.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${esc(x.nome)} (${x.paese})</option>`).join('')}</select><input id="bm" type="month" value="${mm}" style="max-width:180px"><button id="bs">Emetti e archivia</button><button class="g" id="bp">Stampa anteprima</button></div>
+ <div class="card"><h4 style="margin-top:0">Opzioni del cedolino</h4><div class="bar" style="margin:0"><label class="chk"><input type="checkbox" id="oe" ${o.extra?'checked':''}> ${IT?'Mensilità aggiuntiva (13ª/14ª)':'Paga vakantiegeld maturato'}</label><div style="min-width:170px"><label>Bonus / una tantum lordo €</label><input id="ob" value="${esc(o.bonus)}"></div><label class="chk"><input type="checkbox" id="oc" ${o.cong?'checked':''}> ${IT?'Conguaglio fiscale di fine anno':'Herrekening loonheffing jaar'}</label></div></div>
+ <div class="kp"><div><span>Lordo</span><b>${eur(p.lordo)}</b></div><div><span>Netto in busta</span><b class="ok">${eur(p.net)}</b></div></div>${p.warn?`<p class="note">⚠ ${esc(p.warn)}</p>`:''}
+ <div class="card tw"><table><tr><th>Voce</th><th class="n">Importo</th></tr>${p.voci.map(v=>`<tr><td>${esc(v[0])}</td><td class="n">${eur(v[1])}</td></tr>`).join('')}<tr><td><b>Totale lordo</b></td><td class="n"><b>${eur(p.lordo)}</b></td></tr>${p.tratt.map(v=>`<tr><td>${esc(v[0])}</td><td class="n">${eur(v[1])}</td></tr>`).join('')}${p.agg.map(v=>`<tr><td>${esc(v[0])}</td><td class="n">${eur(v[1])}</td></tr>`).join('')}<tr><td><b>NETTO</b></td><td class="n"><b>${eur(p.net)}</b></td></tr></table></div>
+ <div class="card"><h4 style="margin-top:0">Informazioni azienda</h4><table>${p.info.map(v=>`<tr><td>${esc(v[0])}</td><td class="n">${eur(v[1])}</td></tr>`).join('')}</table></div>
+ <div class="card"><h4 style="margin-top:0">Riferimenti contrattuali e normativi (${IT?'Italia':'Paesi Bassi'})</h4><ul>${p.rif.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+ <p class="note"><b>Importante:</b> calcolo con le formule 2026 (${IT?'IRPEF, detrazioni, cuneo fiscale, trattamento integrativo, conguaglio':'tarieven, heffingskortingen, witte/groene tabel, bijzonder tarief, herrekening'}). I parametri sono modificabili in “Impostazioni”. Il risultato è una stima professionale ma non sostituisce il cedolino ufficiale: ${IT?'non sono gestiti addizionali per scaglioni comunali/regionali, detrazioni particolari, assegni al nucleo e più rapporti di lavoro.':'le tabelle ufficiali del Belastingdienst arrotondano a gradini e non gestiscono casi particolari (AOW, loonheffingskorting per più datori).'}</p>
+ <div class="card tw"><h4 style="margin-top:0">Buste emesse</h4><table>${arch.map(b=>`<tr><td>${MESI[+b.mm.slice(5)-1]} ${b.mm.slice(0,4)}</td><td class="n">${eur(b.p.net)}</td><td class="n"><button class="s g" data-b="${b.id}">Stampa</button> <button class="s d" data-x="${b.id}">✕</button></td></tr>`).join('')||'<tr><td class="mu">Nessuna busta archiviata.</td></tr>'}</table></div>`;
+ $('#bd').onchange=e=>{window._bd=e.target.value;bustaView()};$('#bm').onchange=e=>{window._bm=e.target.value;bustaView()};
+ $('#oe').onchange=e=>{o.extra=e.target.checked;bustaView()};$('#oc').onchange=e=>{o.cong=e.target.checked;bustaView()};$('#ob').onchange=e=>{o.bonus=e.target.value;bustaView()};
+ $('#bp').onclick=()=>printBusta(d,mm,p);
+ $('#bs').onclick=()=>{DB.buste=DB.buste.filter(b=>!(b.dip===d.id&&b.mm===mm));DB.buste.push({id:uid(),dip:d.id,mm,p});save();bustaView()};
+ document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const x=DB.buste.find(z=>z.id===b.dataset.b);printBusta(dips.find(z=>z.id===x.dip),x.mm,x.p)});
+ document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{DB.buste=DB.buste.filter(z=>z.id!==b.dataset.x);save();bustaView()})}
+function printBusta(d,mm,p){const a=DB.azienda,[y,m]=mm.split('-'),row=v=>`<tr><td>${esc(v[0])}</td><td class="n">${eur(v[1])}</td></tr>`;
+ const w=window.open('','_blank');w.document.write(`<html><head><meta charset="utf-8"><title>Busta paga</title><style>${printCSS()}</style></head><body><div class="h"><div><b style="font-size:16px">${esc(a.nome)}</b><br>${esc(a.indirizzo)}<br>P.IVA ${esc(a.piva)}</div><div style="text-align:right"><h1>${d.paese==='IT'?'CEDOLINO PAGA':'LOONSTROOK'}</h1>${MESI[m-1]} ${y}</div></div>
+ <div class="b"><b>${esc(d.nome)}</b> – ${d.paese==='IT'?'C.F.':'BSN'} ${esc(d.cf)}<br>${esc(d.ind)}<br>Assunzione: ${fdate(d.ass)} · ${esc(d.tipo)} · ${esc(d.ccnl)} · livello ${esc(d.livello)} · ${esc(d.ore)} h/sett.</div>
+ <table><tr><th>Voce</th><th class="n">Importo</th></tr>${p.voci.map(row).join('')}<tr><td><b>Totale lordo</b></td><td class="n"><b>${eur(p.lordo)}</b></td></tr>${p.tratt.map(row).join('')}${(p.agg||[]).map(row).join('')}<tr><td><b>NETTO DA CORRISPONDERE</b></td><td class="n"><b>${eur(p.net)}</b></td></tr></table><h4>Dati informativi</h4><table>${p.info.map(row).join('')}</table>
+ <h4>Riferimenti</h4><ul style="font-size:11px">${p.rif.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="font-size:11px">Documento generato da MyOffice con calcoli indicativi: verificare con consulente del lavoro / loonadministratie.</p>${d.iban?'<p>Accredito su IBAN '+esc(d.iban)+'</p>':''}</body></html>`);w.document.close();trDoc(w.document);setTimeout(()=>w.print(),300)}
+
+/* ============ impostazioni, home, backup ============ */
+function setView(){const a=DB.azienda,P=DB.params;
+ const L={inpsDip:'INPS dipendente %',irpef1:'IRPEF 1° scaglione %',irpef1Max:'1° scaglione fino a €',irpef2:'IRPEF 2° scaglione %',irpef2Max:'2° scaglione fino a €',irpef3:'IRPEF 3° scaglione %',addReg:'Addizionale regionale %',addCom:'Addizionale comunale % (standard)',tfr:'TFR %',inpsDatore:'INPS datore % (stima)',straord:'Maggiorazione straordinari %',nl1:'NL schijf 1 %',nl1Max:'NL schijf 1 fino a €',nl2:'NL schijf 2 %',nl2Max:'NL schijf 2 fino a €',nl3:'NL schijf 3 %',ahk:'Algemene heffingskorting max €',ahkStart:'AHK inizio riduzione €',ahkAbate:'AHK riduzione %',ak1:'Arbeidskorting 1ª fascia %',ak1Max:'Arbeidskorting 1ª fascia fino a €',ak2:'Arbeidskorting 2ª fascia %',ak2Max:'Arbeidskorting 2ª fascia fino a €',ak2base:'Arbeidskorting base 2ª fascia €',akMax:'Arbeidskorting max €',akStart:'Arbeidskorting inizio riduzione €',akAbate:'Arbeidskorting riduzione %',iack:'IACK max €',iackStart:'IACK soglia €',iackPct:'IACK %',vakantiegeld:'Vakantiegeld %',zvw:'Zvw datore %',wwDatore:'WW/WIA datore % (stima)',bollo:'Marca da bollo €',bolloSoglia:'Soglia bollo €'};
+ $('#main').innerHTML=`<h2 class="t">⚙️ Impostazioni azienda e parametri</h2><form id="f"><div class="card"><h4 style="margin-top:0">Dati azienda (compaiono su fatture, bolle, preventivi, buste)</h4><div class="grid">${[['nome','Ragione sociale'],['piva','P.IVA / BTW-nr'],['cf','Codice fiscale / KvK'],['indirizzo','Indirizzo'],['iban','IBAN'],['email','Email'],['tel','Telefono']].map(([k,l])=>`<div><label>${l}</label><input name="a_${k}" value="${esc(a[k])}"></div>`).join('')}</div></div>
+ <div class="card"><h4 style="margin-top:0">Parametri fiscali e contributivi (aggiornali ogni anno)</h4><div class="grid">${Object.keys(L).map(k=>`<div><label>${L[k]}</label><input name="p_${k}" value="${P[k]}"></div>`).join('')}</div></div><button>Salva impostazioni</button></form>
+ <div class="card" style="margin-top:14px"><h4 style="margin-top:0">Backup</h4><div class="bar"><button class="g" id="ex">Esporta backup (JSON + allegati)</button><label class="btn g" style="margin:0;color:var(--pr);border:1px solid var(--br)">Importa backup<input type="file" id="im" accept=".json" hidden></label></div><p class="note">I dati sono salvati nel browser di questo computer. Fai un backup regolare.</p></div>`;
+ $('#f').onsubmit=e=>{e.preventDefault();const fd=new FormData(e.target);for(const[k,v]of fd){if(k.startsWith('a_'))DB.azienda[k.slice(2)]=v;else DB.params[k.slice(2)]=num(v)}save();alert('Salvato')};
+ $('#ex').onclick=async()=>{const files={};for(const t of['acquisti','bolleRic','listino','speseGen','spesePers'])for(const r of DB[t])if(r.fileId)files[r.fileId]=await fget(r.fileId);const b=new Blob([JSON.stringify({DB,files})],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`myoffice-backup-${oggi()}.json`;a.click()};
+ $('#im').onchange=async e=>{const j=JSON.parse(await e.target.files[0].text());if(!confirm('Sostituire tutti i dati attuali?'))return;DB=j.DB;save();for(const k in j.files)await fput(k,j.files[k]);location.reload()}}
+function barChart(a,b){const W=720,H=230,L=46,B=26,T=10,n=12,gw=(W-L-10)/n,mx=Math.max(1,...a,...b),nice=(()=>{const p=Math.pow(10,Math.floor(Math.log10(mx)));return Math.ceil(mx/p*2)/2*p})();
+ const y=v=>T+(H-T-B)*(1-v/nice),sh=v=>v>=1000?(v/1000).toLocaleString(window.LOC||'it-IT',{maximumFractionDigits:1})+'k':String(Math.round(v));
+ let s=`<svg class="chart" viewBox="0 0 ${W} ${H}" width="100%" role="img">`;
+ for(let i=0;i<=4;i++){const v=nice*i/4;s+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${sh(v)}</text>`}
+ for(let i=0;i<n;i++){const x=L+i*gw+gw*.14,bw=gw*.34;s+=`<rect x="${x}" y="${y(a[i])}" width="${bw}" height="${H-B-y(a[i])}" rx="4" fill="var(--c1)"><title>${eur(a[i])}</title></rect><rect x="${x+bw+2}" y="${y(b[i])}" width="${bw}" height="${H-B-y(b[i])}" rx="4" fill="var(--c2)"><title>${eur(b[i])}</title></rect><text x="${L+i*gw+gw/2}" y="${H-8}" text-anchor="middle">${i+1}</text>`}
+ return s+'</svg>'}
+function home(){const y=new Date().getFullYear(),t0=oggi(),a=DB.azienda,inY=d=>(d||'').startsWith(y);
+ const fatY=DB.fatture.filter(f=>f.anno===y&&f.stato!=='Annullata'),fat=r2(fatY.reduce((s,f)=>s+docTot(f).imp,0));
+ const costi=[...DB.acquisti,...DB.speseGen,...DB.speseVarie].filter(r=>inY(r.data));
+ const cost=r2(costi.reduce((s,r)=>s+num(r.imp||r.tot),0)),c=ivaCalc(`${y}-Y`);
+ const fm=Array(12).fill(0),cm=Array(12).fill(0);fatY.forEach(f=>fm[+f.data.slice(5,7)-1]+=docTot(f).imp);costi.forEach(r=>cm[+r.data.slice(5,7)-1]+=num(r.imp||r.tot));
+ const open=fatY.filter(f=>f.stato==='Emessa'),incas=r2(open.reduce((s,f)=>s+docTot(f).tot,0)),scad=open.filter(f=>f.scad&&f.scad<t0);
+ const gm=r2(DB.guadagni.filter(r=>(r.data||'').startsWith(t0.slice(0,7))).reduce((s,r)=>s+num(r.tot),0));
+ const now=new Date(),nx=new Date(now.getDate()<=16?now.getFullYear():now.getFullYear(),now.getDate()<=16?now.getMonth():now.getMonth()+1,16),nxs=nx.toISOString().slice(0,10).split('-').reverse().join('/');
+ const K=(ic,l,v,col,cls='')=>`<div class="kpi" style="--a:${col}"><div class="ic">${ic}</div><span>${l}</span><b class="${cls}">${v}</b></div>`;
+ const last=[...DB.fatture].sort((p,q)=>q.anno-p.anno||q.prog-p.prog).slice(0,5);
+ $('#main').innerHTML=`<div class="hello"><div><h2 class="t">Panoramica ${y}</h2><p>${esc(a.nome||'')}${a.nome?' · ':''}${fdate(t0)}</p></div></div>
+ ${a.nome?'':'<p class="note">Benvenuto! Inizia dalle Impostazioni: inserisci i dati dell’azienda.</p>'}
+ <div class="kpis">${K('💶','Fatturato',eur(fat),'#4f46e5')}${K('🧾','Costi (acquisti e spese)',eur(cost),'#f59e0b')}${K('📈','Margine lordo',eur(fat-cost),fat-cost>=0?'#059669':'#dc2626',fat-cost>=0?'ok':'er')}${K('🧮','Saldo IVA',eur(c.saldo),c.saldo>0?'#dc2626':'#059669',c.saldo>0?'er':'ok')}${K('⏳','Da incassare',eur(incas),'#0ea5e9')}${K('💰','Guadagno personale del mese',eur(gm),'#a855f7')}</div>
+ <div class="dash"><div><div class="card"><h4 style="margin-top:0">Andamento mensile</h4><div class="leg"><span><i style="background:var(--c1)"></i>Fatturato</span><span><i style="background:var(--c2)"></i>Costi (acquisti e spese)</span></div>${barChart(fm,cm)}</div>
+ <div class="card"><h4 style="margin-top:0">I tuoi cassetti</h4><div class="tiles">${NAV.flatMap(g=>g[1]).map(i=>`<div class="tile" data-g="${i[0]}"><div class="ic">${i[2]}</div><div><b>${i[1]}</b>${DB[i[0]]&&Array.isArray(DB[i[0]])?`<small>${DB[i[0]].length}</small>`:''}</div></div>`).join('')}</div></div></div>
+ <div><div class="card"><h4 style="margin-top:0">Azioni rapide</h4><div class="qa"><button data-a="fatture">+ Nuova fattura</button><button class="g" data-a="preventivi">+ Nuovo preventivo</button><button class="g" data-a="bolleEm">+ Nuova bolla</button><button class="g" data-a="acquisti">+ Acquisto</button><button class="g" data-a="speseGen">+ Spesa</button><button class="g" data-a="guadagni">+ Incasso giornata</button></div></div>
+ <div class="card"><h4 style="margin-top:0">Scadenze</h4><div class="li"><span>Prossima liquidazione IVA entro il</span><b>${nxs}</b></div>${scad.map(f=>`<div class="li"><span class="er">Fatture scadute: ${f.prog}/${f.anno} ${esc(f.dest)}</span><b>${eur(docTot(f).tot)}</b></div>`).join('')}<div class="li"><span>Fatture da incassare</span><b>${open.length}</b></div></div>
+ <div class="card"><h4 style="margin-top:0">Ultime fatture</h4>${last.map(f=>`<div class="li"><span><b>${f.prog}/${f.anno}</b> ${esc(f.dest)}</span><b>${eur(docTot(f).tot)}</b></div>`).join('')||'<span class="mu">Nessuna fattura ancora.</span>'}</div></div></div>`;
+ document.querySelectorAll('[data-g]').forEach(e=>e.onclick=()=>go(e.dataset.g));
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{const k=b.dataset.a;go(k);DOC[k]?docForm(k):genForm(k)})}
+
+/* ============ navigazione ============ */
+const NAV=[['Archivi',[['acquisti','Acquisti','🛒'],['bolleRic','Bolle ricevute','📦'],['listino','Prezzi acquisto / Listino','🏷️'],['speseGen','Spese generiche','🧾'],['speseVarie','Spese varie ed eventuali','🧩'],['spesePers','Spese personali','👤'],['guadagni','Guadagno personale a giornata','💰']]],
+ ['Documenti emessi',[['bolleEm','Bolla di accompagnamento','🚚'],['preventivi','Preventivi','📝'],['fatture','Fatture','💶']]],
+ ['IVA',[['ivaRiep','Liquidazione IVA','🧮'],['ivaIng','IVA pagata in ingresso','⬇️'],['ivaUsc','IVA da pagare (emesse)','⬆️']]],
+ ['Personale',[['dip','Dipendenti e contratti','👥'],['giorn','Giornate dipendenti','🗓️'],['busta','Buste paga','💼']]],
+ ['Sistema',[['set','Impostazioni / Backup','⚙️']]]];
+const VIEWS={home,dip:dipView,giorn:giornView,busta:bustaView,set:setView,ivaRiep:()=>ivaView('riep'),ivaIng:()=>ivaView('ing'),ivaUsc:()=>ivaView('usc')};
+function go(k,keep){document.body.classList.remove('nav-open');window.scrollTo(0,0);window._q='';if(!keep)location.hash=k;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.k===k));
+ (VIEWS[k]||(S[k]?()=>genView(k):DOC[k]?()=>docView(k):home))()}
+const brand='<div class="brand"><div class="logo">M</div><div><b>MyOffice</b><small>Gestione ufficio</small></div></div>';
+$('#nav').innerHTML=brand+`<a data-k="home"><span class="ico">🏠</span><span>Home</span></a>`+NAV.map(g=>`<h2>${g[0]}</h2>`+g[1].map(i=>`<a data-k="${i[0]}"><span class="ico">${i[2]}</span><span>${i[1]}</span></a>`).join('')).join('');
+$('#lang').innerHTML=['it','nl','en'].map(l=>`<button data-l="${l}" class="${window.LANG===l?'on':''}">${l.toUpperCase()}</button>`).join('');
+$('#lang').onclick=e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)};
+$('#burger').onclick=()=>document.body.classList.toggle('nav-open');
+$('#gs').oninput=e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#nav a').forEach(a=>a.style.display=!q||a.textContent.toLowerCase().includes(q)?'':'none')};
+$('#nav').onclick=e=>{const a=e.target.closest('a');if(a)go(a.dataset.k)};
+window.onhashchange=()=>go(location.hash.slice(1)||'home',true);
+go(location.hash.slice(1)||'home',true);
+</script>
+</body>
+</html>
