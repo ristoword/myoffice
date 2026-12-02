@@ -11,6 +11,14 @@ buste paga IT/NL (detrazioni familiari, bonus, conguaglio, tabelle bianca/verde 
 I calcoli di busta paga e IVA sono stime: non sostituiscono consulente del lavoro / commercialista.
 Le fatture sono PDF stampabili, non XML per lo SDI.
 
+## Installazione come app (PWA)
+
+- **Computer (Chrome/Edge):** icona *Installa* nella barra degli indirizzi oppure il pulsante *Installa app* in alto.
+- **Android:** menu del browser → *Installa app*.
+- **iPhone/iPad:** Safari → Condividi → *Aggiungi alla schermata Home*.
+
+Dopo la prima apertura funziona anche **senza connessione**. Layout adattivo per telefono, tablet e computer.
+
 ## Avvio
 
 ```
