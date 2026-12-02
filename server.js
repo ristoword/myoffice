@@ -8,6 +8,8 @@ const crypto = require('crypto');
 const ROOT = __dirname;
 const PORT = process.env.PORT || 3000;
 const DATA = process.env.DATA_DIR || process.env.RAILWAY_VOLUME_MOUNT_PATH || path.join(ROOT, 'data');
+const ADMINS = (process.env.ADMIN_EMAILS || '').split(',').map(x => x.trim().toLowerCase()).filter(Boolean);
+const isAdmin = u => !!u && ADMINS.includes(u.email);
 const OPEN_REG = process.env.ALLOW_REGISTRATION !== '0';
 const MAX_DB = 6 * 1024 * 1024, MAX_FILE = 14 * 1024 * 1024, MAX_FILES = 3000, SESSION_MS = 30 * 864e5;
 
@@ -35,6 +37,14 @@ const saveSessions = () => atomic(SESS_F, JSON.stringify(sessions));
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
 const userDir = id => path.join(DATA, 'users', id);
 const hashPw = (pw, salt) => crypto.scryptSync(pw, salt, 64).toString('hex');
+if (process.env.ADMIN_RESET_PASSWORD && ADMINS.length) {
+  const a = Object.values(users).find(x => x.email === ADMINS[0]);
+  if (a && process.env.ADMIN_RESET_PASSWORD.length >= 8) {
+    a.salt = crypto.randomBytes(16).toString('hex'); a.hash = hashPw(process.env.ADMIN_RESET_PASSWORD, a.salt); delete a.must;
+    for (const k in sessions) if (sessions[k].uid === a.id) delete sessions[k];
+    saveUsers(); saveSessions(); console.log('Password admin reimpostata da ADMIN_RESET_PASSWORD (poi rimuovi la variabile).');
+  }
+}
 const DUMMY_SALT = crypto.randomBytes(16).toString('hex');
 
 /* ---------- limite tentativi ---------- */
@@ -103,6 +113,7 @@ async function api(req, res, url) {
       const h = hashPw(String(password || ''), u ? u.salt : DUMMY_SALT);
       const ok = u && crypto.timingSafeEqual(Buffer.from(h, 'hex'), Buffer.from(u.hash, 'hex'));
       if (!ok) return send(res, 401, { error: 'credentials' });
+      u.last = new Date().toISOString(); saveUsers();
       return newSession(req, res, u.id, 200, { email: u.email });
     }
     if (url === '/api/logout' && req.method === 'POST') {
@@ -115,7 +126,43 @@ async function api(req, res, url) {
 
     if (url === '/api/db' && req.method === 'GET') {
       const d = readJSON(dbf, null);
-      return send(res, 200, { user: { email: u.email }, rev: d ? d.rev : 0, db: d ? d.db : null });
+      return send(res, 200, { user: { email: u.email }, rev: d ? d.rev : 0, db: d ? d.db : null, admin: isAdmin(u), must: !!u.must });
+    }
+    if (url === '/api/password' && req.method === 'POST') {
+      const { old, pw } = JSON.parse(await body(req, 4096) || '{}');
+      if (limited('p' + u.id, 10)) return send(res, 429, { error: 'toomany' });
+      const h = hashPw(String(old || ''), u.salt);
+      if (!crypto.timingSafeEqual(Buffer.from(h, 'hex'), Buffer.from(u.hash, 'hex'))) return send(res, 401, { error: 'credentials' });
+      if (typeof pw !== 'string' || pw.length < 8 || pw.length > 200) return send(res, 400, { error: 'password' });
+      u.salt = crypto.randomBytes(16).toString('hex'); u.hash = hashPw(pw, u.salt); delete u.must;
+      const cur = sha(cookie(req, 'sid')); for (const k in sessions) if (sessions[k].uid === u.id && k !== cur) delete sessions[k];
+      saveUsers(); saveSessions(); return send(res, 200, { ok: 1 });
+    }
+    if (url.startsWith('/api/admin/')) {
+      if (!isAdmin(u)) return send(res, 403, { error: 'forbidden' });
+      if (url === '/api/admin/users' && req.method === 'GET') {
+        return send(res, 200, { users: Object.values(users).map(x => {
+          const d = readJSON(path.join(userDir(x.id), 'db.json'), null);
+          let n = 0; try { n = fs.readdirSync(path.join(userDir(x.id), 'f')).length; } catch {}
+          return { id: x.id, email: x.email, created: x.created, last: x.last || '', at: d ? d.at : '', rev: d ? d.rev : 0, files: n, admin: isAdmin(x), must: !!x.must };
+        }).sort((a, b) => a.email.localeCompare(b.email)) });
+      }
+      if (url === '/api/admin/reset' && req.method === 'POST') {
+        const { id } = JSON.parse(await body(req, 1024) || '{}'), t = users[id];
+        if (!t) return send(res, 404, { error: 'notfound' });
+        const tmp = crypto.randomBytes(9).toString('base64').replace(/[^A-Za-z0-9]/g, 'x').slice(0, 10) + crypto.randomInt(10, 99);
+        t.salt = crypto.randomBytes(16).toString('hex'); t.hash = hashPw(tmp, t.salt); t.must = true;
+        for (const k in sessions) if (sessions[k].uid === t.id && t.id !== u.id) delete sessions[k];
+        saveUsers(); saveSessions(); return send(res, 200, { email: t.email, temp: tmp });
+      }
+      if (url === '/api/admin/delete' && req.method === 'POST') {
+        const { id } = JSON.parse(await body(req, 1024) || '{}'), t = users[id];
+        if (!t || t.id === u.id) return send(res, 400, { error: 'bad' });
+        delete users[id]; for (const k in sessions) if (sessions[k].uid === id) delete sessions[k];
+        saveUsers(); saveSessions(); fs.rmSync(userDir(id), { recursive: true, force: true });
+        return send(res, 200, { ok: 1 });
+      }
+      return send(res, 404, { error: 'notfound' });
     }
     if (url === '/api/db' && req.method === 'PUT') {
       const j = JSON.parse(await body(req, MAX_DB));

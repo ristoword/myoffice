@@ -423,6 +423,32 @@ Accedi|Inloggen|Sign in
 Registrati|Registreren|Sign up
 Crea account|Account aanmaken|Create account
 Esci|Uitloggen|Sign out
+Cambia password|Wachtwoord wijzigen|Change password
+Imposta una nuova password|Stel een nieuw wachtwoord in|Set a new password
+La tua password è stata reimpostata dall’amministratore: scegline una nuova.|Je wachtwoord is door de beheerder gereset: kies een nieuw wachtwoord.|Your password was reset by the administrator: choose a new one.
+Password attuale|Huidig wachtwoord|Current password
+Password attuale (quella temporanea)|Huidig wachtwoord (het tijdelijke)|Current password (the temporary one)
+Nuova password (min. 8 caratteri)|Nieuw wachtwoord (min. 8 tekens)|New password (min. 8 characters)
+Ripeti nuova password|Herhaal nieuw wachtwoord|Repeat new password
+Le due password non coincidono.|De twee wachtwoorden komen niet overeen.|The two passwords do not match.
+Password attuale errata.|Huidig wachtwoord onjuist.|Current password is wrong.
+Password aggiornata.|Wachtwoord bijgewerkt.|Password updated.
+Salva|Opslaan|Save
+Annulla|Annuleren|Cancel
+Accesso negato.|Toegang geweigerd.|Access denied.
+Operazione non riuscita.|Bewerking mislukt.|Operation failed.
+🛠 Admin|🛠 Beheer|🛠 Admin
+Pannello amministratore – utenti|Beheerderspaneel – gebruikers|Administrator panel – users
+Registrato|Geregistreerd|Registered
+Ultimo accesso|Laatste login|Last login
+Ultimo salvataggio|Laatst opgeslagen|Last saved
+Allegati|Bijlagen|Attachments
+Ripristina password|Wachtwoord herstellen|Reset password
+Elimina|Verwijderen|Delete
+(password temporanea)|(tijdelijk wachtwoord)|(temporary password)
+“Ripristina password” genera una password temporanea da comunicare all’utente: al primo accesso gli verrà chiesto di sceglierne una nuova.|“Wachtwoord herstellen” maakt een tijdelijk wachtwoord dat je aan de gebruiker doorgeeft: bij de eerste login moet hij/zij een nieuw wachtwoord kiezen.|“Reset password” creates a temporary password to give to the user: at first login they will be asked to choose a new one.
+Password temporanea per|Tijdelijk wachtwoord voor|Temporary password for
+Comunicala all’utente: viene mostrata solo ora.|Geef het aan de gebruiker door: het wordt alleen nu getoond.|Give it to the user: it is shown only now.
 Email o password errate.|E-mail of wachtwoord onjuist.|Wrong email or password.
 Email non valida.|Ongeldig e-mailadres.|Invalid email.
 La password deve avere almeno 8 caratteri.|Het wachtwoord moet minstens 8 tekens hebben.|The password must be at least 8 characters.

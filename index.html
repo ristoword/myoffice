@@ -80,7 +80,7 @@ dialog{border:1px solid var(--br);border-radius:18px;padding:22px;width:min(940p
 </head>
 <body>
 <aside id="nav"></aside>
-<div class="wrap"><header class="top"><button id="burger" aria-label="Menu">☰</button><input id="gs" placeholder="Cerca nei cassetti…"><div class="sp"></div><span id="sync" class="mu" style="font-size:12px"></span><span id="usr" class="mu" style="font-size:12px"></span><button id="out" class="g" type="button" style="display:none">Esci</button><button id="install" class="g" type="button">⬇ Installa app</button><div class="lang" id="lang"></div></header><main id="main"></main></div>
+<div class="wrap"><header class="top"><button id="burger" aria-label="Menu">☰</button><input id="gs" placeholder="Cerca nei cassetti…"><div class="sp"></div><span id="sync" class="mu" style="font-size:12px"></span><span id="usr" class="mu" style="font-size:12px"></span><button id="adm" class="g" type="button" style="display:none">🛠 Admin</button><button id="pwd" class="g" type="button" style="display:none" title="Cambia password">🔑</button><button id="out" class="g" type="button" style="display:none">Esci</button><button id="install" class="g" type="button">⬇ Installa app</button><div class="lang" id="lang"></div></header><main id="main"></main></div>
 <dialog id="dlg"></dialog>
 <script src="i18n.js"></script>
 <style>
@@ -118,8 +118,8 @@ async function boot(j){
   else if(dirty&&+L.getItem('myoffice-rev')===j.rev)keep=true;
   if(!keep){L.setItem('myoffice',JSON.stringify(j.db));L.removeItem('myoffice-dirty')}
  }
- L.setItem('myoffice-user',em);L.setItem('myoffice-rev',j.rev);API.rev=j.rev;API.user=em;API.keep=keep;
- const u=document.getElementById('usr');u.textContent=em;const o=document.getElementById('out');o.style.display='';
+ L.setItem('myoffice-user',em);L.setItem('myoffice-rev',j.rev);API.rev=j.rev;API.user=em;API.keep=keep;API.admin=!!j.admin;API.must=!!j.must;
+ const u=document.getElementById('usr');u.textContent=em;const o=document.getElementById('out');o.style.display='';document.getElementById('pwd').style.display='';if(j.admin)document.getElementById('adm').style.display='';
  o.onclick=async()=>{try{if(window.MYFLUSH)await window.MYFLUSH()}catch(e){}await api('POST','/api/logout',{});clearLocal();location.reload()};
  start()
 }
@@ -183,6 +183,26 @@ async function push(){
 const flush=()=>{clearTimeout(_t);return localStorage.getItem('myoffice-dirty')==='1'?push():Promise.resolve()};
 window.MYFLUSH=flush;
 const save=()=>{localStorage.setItem('myoffice',JSON.stringify(DB));localStorage.setItem('myoffice-dirty','1');_ver++;syncMsg('⏳ Salvataggio…');clearTimeout(_t);_t=setTimeout(flush,700)};
+
+/* password e pannello amministratore */
+function pwDialog(must){
+ openDlg(`<h3 style="margin-top:0">🔑 ${must?'Imposta una nuova password':'Cambia password'}</h3>${must?'<p class="note">La tua password è stata reimpostata dall’amministratore: scegline una nuova.</p>':''}<form id="pf"><label>${must?'Password attuale (quella temporanea)':'Password attuale'}</label><input name="o" type="password" autocomplete="current-password" required><label>Nuova password (min. 8 caratteri)</label><input name="n" type="password" autocomplete="new-password" minlength="8" required><label>Ripeti nuova password</label><input name="r" type="password" autocomplete="new-password" minlength="8" required><p class="er" id="pe"></p><div class="bar"><button>Salva</button>${must?'':'<button type="button" class="g" onclick="dlg.close()">Annulla</button>'}</div></form>`);
+ if(must)dlg.oncancel=e=>e.preventDefault();
+ $('#pf').onsubmit=async e=>{e.preventDefault();const f=e.target;if(f.n.value!==f.r.value){$('#pe').textContent='Le due password non coincidono.';return}
+  const r=await API.api('POST','/api/password',{old:f.o.value,pw:f.n.value});
+  if(r.ok){dlg.oncancel=null;dlg.close();alert('Password aggiornata.')}else $('#pe').textContent=r.status===401?'Password attuale errata.':r.status===429?'Troppi tentativi: riprova più tardi.':'La password deve avere almeno 8 caratteri.'}}
+$('#pwd').onclick=()=>pwDialog(false);
+if(API.must)setTimeout(()=>pwDialog(true),400);
+async function admView(msg){
+ const r=await API.api('GET','/api/admin/users');if(!r.ok)return alert('Accesso negato.');const U=(await r.json()).users;
+ const fd=d=>d?new Date(d).toLocaleString(window.LOC||'it-IT',{dateStyle:'short',timeStyle:'short'}):'–';
+ openDlg(`<div class="bar"><h3 style="margin:0;flex:1">🛠 Pannello amministratore – utenti (${U.length})</h3><button class="g" onclick="dlg.close()">Chiudi</button></div>${msg||''}<div style="overflow:auto"><table><thead><tr><th>Email</th><th>Registrato</th><th>Ultimo accesso</th><th>Ultimo salvataggio</th><th>Allegati</th><th></th></tr></thead><tbody>${U.map(u=>`<tr><td>${esc(u.email)}${u.admin?' <span class="ok">★ admin</span>':''}${u.must?' <span class="er">(password temporanea)</span>':''}</td><td>${fd(u.created)}</td><td>${fd(u.last)}</td><td>${fd(u.at)}</td><td>${u.files}</td><td style="white-space:nowrap"><button class="s g" data-r="${u.id}">Ripristina password</button>${u.admin?'':` <button class="s d" data-x="${u.id}">Elimina</button>`}</td></tr>`).join('')}</tbody></table></div><p class="note">“Ripristina password” genera una password temporanea da comunicare all’utente: al primo accesso gli verrà chiesto di sceglierne una nuova.</p>`);
+ dlg.querySelectorAll('[data-r]').forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.r);if(!confirm('Ripristinare la password di '+u.email+'? Verrà disconnesso e riceverà una password temporanea.'))return;
+  const r=await API.api('POST','/api/admin/reset',{id:u.id});if(!r.ok)return alert('Operazione non riuscita.');const j=await r.json();
+  admView(`<div class="card" style="border-color:var(--ok)"><b>Password temporanea per ${esc(j.email)}:</b><div style="font:700 22px monospace;margin:8px 0;user-select:all">${esc(j.temp)}</div><span class="note">Comunicala all’utente: viene mostrata solo ora.</span></div>`)});
+ dlg.querySelectorAll('[data-x]').forEach(b=>b.onclick=async()=>{const u=U.find(x=>x.id===b.dataset.x);if(!confirm('Eliminare DEFINITIVAMENTE l’account '+u.email+' con tutti i suoi dati e allegati? Non si può annullare.'))return;
+  const r=await API.api('POST','/api/admin/delete',{id:u.id});if(!r.ok)return alert('Operazione non riuscita.');admView()})}
+$('#adm').onclick=()=>admView();
 window.addEventListener('online',()=>flush());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
 window.addEventListener('pagehide',()=>flush());

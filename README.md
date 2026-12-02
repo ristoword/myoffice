@@ -32,3 +32,4 @@ Su Railway basta collegare il repository: usa `npm start` e la variabile `PORT`.
 - Registrazione/accesso con email + password (scrypt, sessione in cookie HttpOnly). I dati di ogni utente (JSON + allegati) sono salvati su disco in `DATA_DIR`.
 - Su Railway: crea un **Volume** sul servizio e montalo su `/data` (la variabile `RAILWAY_VOLUME_MOUNT_PATH` viene letta in automatico; in alternativa imposta `DATA_DIR`).
 - `ALLOW_REGISTRATION=0` chiude le nuove registrazioni.
+- `ADMIN_EMAILS` (separate da virgola): chi ha quell'email vede il pannello 🛠 Admin (elenco utenti, ripristino password con password temporanea, eliminazione account). `ADMIN_RESET_PASSWORD`: reimposta la password dell'admin all'avvio (poi rimuovila).
