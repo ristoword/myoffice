@@ -17,6 +17,14 @@ esportazione CSV/Excel (acquisti, fatture, registri IVA, rubrica…); ricerca gl
 (ultime 30 operazioni); **accessi condivisi** (collaboratore o commercialista in sola lettura o con modifica) e
 **registro delle modifiche** (chi, cosa, quando).
 
+**Contratti di settore (buste paga):** ogni dipendente si collega a un settore – 🇮🇹 Commercio (CCNL Terziario),
+Horeca (CCNL Pubblici esercizi FIPE), Edilizia operai / impiegati (CCNL Edilizia industria); 🇳🇱 Bouw & Infra (bpfBOUW),
+Horeca (PH&C), Detailhandel. Il settore imposta mensilità, divisore orario, maggiorazione straordinari, minimi per
+livello con avviso se la paga è sotto il minimo, accantonamento Cassa Edile 18,5% (operai edili), fondo pensione
+olandese (quota dipendente e datore, franchise) e controllo del minimumloon (anche giovanile, con la data di nascita).
+Valori 2026 da fonti pubbliche, modificabili in Impostazioni → Contratti di settore; INPS datore e INAIL dipendono
+dalla posizione dell'azienda e vanno inseriti a mano. Minimi edili senza indennità territoriale della provincia.
+
 I calcoli di busta paga e IVA sono stime: non sostituiscono consulente del lavoro / commercialista.
 Il file XML della fattura elettronica **non viene trasmesso allo SDI** dall'app: va caricato sul portale
 «Fatture e Corrispettivi» dell'Agenzia delle Entrate o inviato tramite intermediario/provider; natura IVA, regime

@@ -423,6 +423,37 @@ Accedi|Inloggen|Sign in
 Registrati|Registreren|Sign up
 Crea account|Account aanmaken|Create account
 Esci|Uitloggen|Sign out
+Settore / contratto di categoria|Sector / cao|Sector / collective agreement
+Altro / non indicato|Overig / niet opgegeven|Other / not specified
+Livello (es. 4, 6S, Q) / functieschaal|Niveau (bijv. 4, 6S, Q) / functieschaal|Level (e.g. 4, 6S, Q) / pay scale
+Data di nascita (NL: minimumjeugdloon)|Geboortedatum (NL: minimumjeugdloon)|Date of birth (NL: youth minimum wage)
+Contributo pensione dip. % (NL senza settore / previdenza compl. IT)|Pensioenbijdrage werknemer % (NL zonder sector / aanvullend pensioen IT)|Employee pension contribution % (NL without sector / IT supplementary pension)
+Minimumloon NL €/uur (21+) dal 1/7|Minimumloon NL €/uur (21+) vanaf 1/7|NL minimum wage €/hour (21+) from 1 July
+Minimumloon NL €/uur (21+) dal 1/1 al 30/6|Minimumloon NL €/uur (21+) van 1/1 t/m 30/6|NL minimum wage €/hour (21+) 1 Jan – 30 June
+Contratti di settore (CCNL / CAO)|Sectorcontracten (CCNL / cao)|Sector agreements (CCNL / CAO)
+Ogni dipendente collegato a un settore usa questi valori in busta paga: mensilità, divisore, maggiorazioni, minimi. Valori 2026 da fonti pubbliche: verificali con il consulente del lavoro e aggiornali ai rinnovi.|Elke werknemer die aan een sector is gekoppeld gebruikt deze waarden op de loonstrook: aantal maandsalarissen, deler, toeslagen, minima. Waarden 2026 uit openbare bronnen: controleer ze met je salarisadministrateur en werk ze bij bij een nieuwe cao.|Every employee linked to a sector uses these values on the payslip: number of monthly payments, divisor, surcharges, minimums. 2026 values from public sources: check them with your payroll adviser and update them when the agreement is renewed.
+Ogni dipendente collegato a un settore usa questi valori in busta paga: mensilità, divisore, maggiorazioni, minimi, fondo pensione. Valori 2026 da fonti pubbliche: verificali con il consulente del lavoro e aggiornali ai rinnovi.|Elke werknemer die aan een sector is gekoppeld gebruikt deze waarden op de loonstrook: toeslagen, minima, pensioenfonds. Waarden 2026 uit openbare bronnen: controleer ze met je salarisadministrateur en werk ze bij bij een nieuwe cao.|Every employee linked to a sector uses these values on the payslip: surcharges, minimums, pension fund. 2026 values from public sources: check them with your payroll adviser and update them when the agreement is renewed.
+Divisore orario|Uurdeler|Hourly divisor
+Maggiorazione straordinari %|Overwerktoeslag %|Overtime surcharge %
+INPS datore % (vuoto = parametro generale)|INPS werkgever % (leeg = algemene parameter)|Employer INPS % (empty = general parameter)
+INAIL % (tasso della tua posizione)|INAIL % (tarief van je eigen positie)|INAIL % (your own policy rate)
+Accantonamento Cassa Edile %|Reservering Cassa Edile %|Cassa Edile accrual %
+Overwerktoeslag % (vuoto = parametro generale)|Overwerktoeslag % (leeg = algemene parameter)|Overtime surcharge % (empty = general parameter)
+Pensioenpremie werknemer %|Pensioenpremie werknemer %|Employee pension premium %
+Pensioenpremie werkgever %|Pensioenpremie werkgever %|Employer pension premium %
+Pensioenpremie werkgever|Pensioenpremie werkgever|Employer pension premium
+Franchise € (voltijd)|Franchise € (voltijd)|Pension offset € (full-time)
+Maximum pensioengevend salaris € (vuoto = nessuno)|Maximum pensioengevend salaris € (leeg = geen)|Maximum pensionable salary € (empty = none)
+Nabestaandenpensioen werknemer % (op salaris)|Nabestaandenpensioen werknemer % (over salaris)|Employee survivor's pension % (on salary)
+Nabestaandenpensioen werkgever % (op salaris)|Nabestaandenpensioen werkgever % (over salaris)|Employer survivor's pension % (on salary)
+Ore settimanali tempo pieno|Uren per week voltijd|Full-time weekly hours
+Minimi per livello (livello=importo mensile €, uno per riga)|Minima per niveau (niveau=maandbedrag €, één per regel)|Minimums per level (level=monthly amount €, one per line)
+Minimi per livello (livello=importo orario €, uno per riga)|Minima per niveau (niveau=uurbedrag €, één per regel)|Minimums per level (level=hourly amount €, one per line)
+Salva settore|Sector opslaan|Save sector
+Ripristina valori 2026|Waarden 2026 herstellen|Restore 2026 values
+Ripristinare i valori 2026 di questo settore?|De waarden 2026 van deze sector herstellen?|Restore the 2026 values for this sector?
+Con un settore collegato si applicano mensilità, divisore, maggiorazioni, minimi CCNL e Cassa Edile del contratto (Impostazioni → Contratti di settore).|Met een gekoppelde sector gelden het aantal maandsalarissen, de deler, toeslagen, CCNL-minima en Cassa Edile van het contract (Instellingen → Sectorcontracten).|With a linked sector, the agreement's monthly payments, divisor, surcharges, CCNL minimums and Cassa Edile apply (Settings → Sector agreements).
+Con un settore collegato si applicano mensilità, divisore, maggiorazioni, pensioenfonds e minimumloon del contratto (Impostazioni → Contratti di settore).|Met een gekoppelde sector gelden de toeslagen, het pensioenfonds en het minimumloon van de cao (Instellingen → Sectorcontracten).|With a linked sector, the agreement's surcharges, pension fund and minimum wage apply (Settings → Sector agreements).
 Clienti e fornitori|Klanten en leveranciers|Customers and suppliers
 Magazzino e giacenze|Magazijn en voorraad|Warehouse and stock
 Note di credito|Creditnota's|Credit notes
@@ -832,6 +863,15 @@ const RULES=[
  [/Operazioni a IVA 0% \/ esenti/g,{nl:'Handelingen met 0% btw / vrijgesteld',en:'0% VAT / exempt operations'}],
  [/ – natura /g,{nl:' – aard ',en:' – nature '}],
  [/Rif\.: /g,{nl:'Ref.: ',en:'Ref.: '}],
+ [/Settore: /g,{nl:'Sector: ',en:'Sector: '}],
+ [/Retribuzione sotto il minimo del CCNL: (.*?) l’ora contro un minimo di (.*?) \(livello (.*?)\)\./g,{nl:'Loon onder het CCNL-minimum: uurloon $1 tegen een minimum van $2 (niveau $3).',en:'Pay below the CCNL minimum: hourly pay $1 against a minimum of $2 (level $3).'}],
+ [/Retribuzione sotto il minimo del CCNL: (.*?) al mese \(tempo pieno\) contro un minimo di (.*?) \(livello (.*?)\)\./g,{nl:'Loon onder het CCNL-minimum: maandloon $1 (voltijd) tegen een minimum van $2 (niveau $3).',en:'Pay below the CCNL minimum: monthly pay $1 (full-time) against a minimum of $2 (level $3).'}],
+ [/Livello «(.*?)» non trovato nei minimi del settore: controllo del minimo contrattuale non eseguito\./g,{nl:'Niveau «$1» niet gevonden in de sectorminima: controle van het cao-minimum niet uitgevoerd.',en:'Level «$1» not found in the sector minimums: minimum pay check not performed.'}],
+ [/Paga oraria (.*?) sotto il salario minimo legale olandese /g,{nl:'Uurloon $1 onder het wettelijk minimumloon ',en:'Hourly pay $1 below the Dutch statutory minimum wage '}],
+ [/\(21\+; inserisci la data di nascita per il minimo giovanile\)/g,{nl:'(21+; vul de geboortedatum in voor het minimumjeugdloon)',en:'(21+; enter the date of birth for the youth minimum wage)'}],
+ [/Accantonamento Cassa Edile \(ferie e gratifica natalizia, (\d+(?:\.\d+)?)%\) – versato alla Cassa Edile/g,{nl:'Reservering Cassa Edile (vakantie en kerstgratificatie, $1%) – afgedragen aan de Cassa Edile',en:'Cassa Edile accrual (holidays and Christmas bonus, $1%) – paid to the Cassa Edile'}],
+ [/Premio INAIL \((\d+(?:\.\d+)?)%\)/g,{nl:'INAIL-premie ($1%)',en:'INAIL premium ($1%)'}],
+ [/Pensioenpremie werknemer – /g,{nl:'Pensioenpremie werknemer – ',en:'Employee pension premium – '}],
 ];
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 const keys=[...D.keys()].sort((a,b)=>b.length-a.length);
