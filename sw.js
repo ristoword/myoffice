@@ -1,5 +1,5 @@
 // Service worker: l'app funziona anche senza connessione.
-const CACHE = 'myoffice-v8';
+const CACHE = 'myoffice-v9';
 const SHELL = ['/', '/index.html', '/i18n.js', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png', '/icons/favicon.png'];
 
 self.addEventListener('install', e => {
