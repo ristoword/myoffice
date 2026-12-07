@@ -54,3 +54,7 @@ Su Railway basta collegare il repository: usa `npm start` e la variabile `PORT`.
 - `ADMIN_EMAILS` (separate da virgola): chi ha quell'email vede il pannello 🛠 Admin (elenco utenti, ripristino password con password temporanea, eliminazione account). `ADMIN_RESET_PASSWORD`: reimposta la password dell'admin all'avvio (poi rimuovila).
 - Accessi condivisi: dalle Impostazioni il titolare dà accesso (sola lettura o modifica) a un altro account MyOffice; l'altro utente passa ai dati condivisi dal selettore account in alto. Le modifiche salvate sono registrate in `log.json` (ultime 800).
 - Limiti noti: dati su file JSON (un solo processo); in caso di modifiche simultanee vince l'ultimo salvataggio (con avviso); «annulla» non ripristina gli allegati eliminati.
+
+## App Android (Google Play)
+- Pagine pubbliche richieste da Google: `/privacy` e `/elimina-account`; l'utente può cancellare l'account da Impostazioni.
+- `ANDROID_CERT_SHA256` (impronte SHA-256 separate da virgola) pubblica `/.well-known/assetlinks.json`; `ANDROID_PACKAGE` (predefinito `com.gestionesemplificata.myoffice`).

@@ -423,6 +423,11 @@ Accedi|Inloggen|Sign in
 Registrati|Registreren|Sign up
 Crea account|Account aanmaken|Create account
 Esci|Uitloggen|Sign out
+Informativa privacy|Privacyverklaring|Privacy policy
+Account e privacy|Account en privacy|Account and privacy
+Elimina il mio account|Mijn account verwijderen|Delete my account
+Elimina definitivamente|Definitief verwijderen|Delete permanently
+Password errata.|Onjuist wachtwoord.|Wrong password.
 Settore / contratto di categoria|Sector / cao|Sector / collective agreement
 Altro / non indicato|Overig / niet opgegeven|Other / not specified
 Livello (es. 4, 6S, Q) / functieschaal|Niveau (bijv. 4, 6S, Q) / functieschaal|Level (e.g. 4, 6S, Q) / pay scale
@@ -872,6 +877,7 @@ const RULES=[
  [/Accantonamento Cassa Edile \(ferie e gratifica natalizia, (\d+(?:\.\d+)?)%\) – versato alla Cassa Edile/g,{nl:'Reservering Cassa Edile (vakantie en kerstgratificatie, $1%) – afgedragen aan de Cassa Edile',en:'Cassa Edile accrual (holidays and Christmas bonus, $1%) – paid to the Cassa Edile'}],
  [/Premio INAIL \((\d+(?:\.\d+)?)%\)/g,{nl:'INAIL-premie ($1%)',en:'INAIL premium ($1%)'}],
  [/Pensioenpremie werknemer – /g,{nl:'Pensioenpremie werknemer – ',en:'Employee pension premium – '}],
+ [/Verranno cancellati per sempre l’account (.*?), tutti i dati e gli allegati\. Non si può annullare: se ti servono, esporta prima un backup\./g,{nl:'Account $1, alle gegevens en bijlagen worden definitief verwijderd. Dit kan niet ongedaan worden gemaakt: exporteer eerst een back-up als je die nodig hebt.',en:'Account $1, all data and attachments will be permanently deleted. This cannot be undone: export a backup first if you need one.'}],
 ];
 function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
 const keys=[...D.keys()].sort((a,b)=>b.length-a.length);

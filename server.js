@@ -15,7 +15,13 @@ const MAX_DB = 6 * 1024 * 1024, MAX_FILE = 14 * 1024 * 1024, MAX_FILES = 3000, S
 
 const FILES = {
   '/': 'index.html', '/index.html': 'index.html', '/i18n.js': 'i18n.js', '/sw.js': 'sw.js',
-  '/manifest.webmanifest': 'manifest.webmanifest'
+  '/manifest.webmanifest': 'manifest.webmanifest', '/privacy': 'privacy.html', '/elimina-account': 'elimina-account.html'
+};
+// App Android (Google Play): impronte SHA-256 dei certificati, separate da virgola.
+const ANDROID_PACKAGE = process.env.ANDROID_PACKAGE || 'com.gestionesemplificata.myoffice';
+const assetLinks = () => {
+  const fp = (process.env.ANDROID_CERT_SHA256 || '').split(',').map(x => x.trim().toUpperCase()).filter(x => /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(x));
+  return fp.length ? [{ relation: ['delegate_permission/common.handle_all_urls'], target: { namespace: 'android_app', package_name: ANDROID_PACKAGE, sha256_cert_fingerprints: fp } }] : [];
 };
 const ICONS = new Set(['icon-192.png', 'icon-512.png', 'maskable-512.png', 'apple-touch-icon.png', 'favicon.png']);
 const TYPES = {
@@ -198,6 +204,15 @@ async function api(req, res, url) {
       const cur = sha(cookie(req, 'sid')); for (const k in sessions) if (sessions[k].uid === u.id && k !== cur) delete sessions[k];
       saveUsers(); saveSessions(); return send(res, 200, { ok: 1 });
     }
+    if (url === '/api/account/delete' && req.method === 'POST') {
+      const { pw } = JSON.parse(await body(req, 4096) || '{}');
+      if (limited('x' + u.id, 10)) return send(res, 429, { error: 'toomany' });
+      if (!crypto.timingSafeEqual(Buffer.from(hashPw(String(pw || ''), u.salt), 'hex'), Buffer.from(u.hash, 'hex'))) return send(res, 401, { error: 'credentials' });
+      delete users[u.id]; for (const k in sessions) if (sessions[k].uid === u.id) delete sessions[k];
+      for (const o of Object.values(users)) if (o.shares) o.shares = o.shares.filter(x => x.email !== u.email);
+      saveUsers(); saveSessions(); fs.rmSync(userDir(u.id), { recursive: true, force: true });
+      return send(res, 200, { ok: 1 }, { 'Set-Cookie': sessionCookie(req, '', 0) });
+    }
     if (url.startsWith('/api/admin/')) {
       if (!isAdmin(u)) return send(res, 403, { error: 'forbidden' });
       if (url === '/api/admin/users' && req.method === 'GET') {
@@ -275,6 +290,7 @@ http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (url === '/health') { res.writeHead(200); return res.end('ok'); }
   if (url.startsWith('/api/')) return api(req, res, url);
+  if (url === '/.well-known/assetlinks.json') return send(res, 200, assetLinks());
   let name = FILES[url];
   if (!name && url.startsWith('/icons/') && ICONS.has(url.slice(7))) name = 'icons/' + url.slice(7);
   if (!name) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('Not found'); }
