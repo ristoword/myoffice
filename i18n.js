@@ -423,6 +423,12 @@ Accedi|Inloggen|Sign in
 Registrati|Registreren|Sign up
 Crea account|Account aanmaken|Create account
 Esci|Uitloggen|Sign out
+Il tuo logo|Je logo|Your logo
+Logo aziendale|Bedrijfslogo|Company logo
+Cambia logo|Logo wijzigen|Change logo
+Non ho un logo|Ik heb geen logo|I have no logo
+Il logo compare in automatico in cima a preventivi, bolle, fatture, note di credito, planning e buste paga.|Het logo verschijnt automatisch bovenaan offertes, vrachtbrieven, facturen, creditnota's, planningen en loonstroken.|The logo automatically appears at the top of quotes, delivery notes, invoices, credit notes, plannings and payslips.
+Immagine non leggibile: usa un file PNG o JPG.|Afbeelding niet leesbaar: gebruik een PNG- of JPG-bestand.|Unreadable image: use a PNG or JPG file.
 Informativa privacy|Privacyverklaring|Privacy policy
 Account e privacy|Account en privacy|Account and privacy
 Elimina il mio account|Mijn account verwijderen|Delete my account

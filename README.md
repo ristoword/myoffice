@@ -12,7 +12,7 @@ buste paga IT/NL (detrazioni familiari, bonus, conguaglio, tabelle bianca/verde 
 preventivo → bolla → fattura con collegamenti in entrambe le direzioni; note di credito; ritenuta d'acconto, cassa
 previdenziale, bollo e split payment; fattura elettronica in **XML FatturaPA** (scaricabile); fatture ricorrenti;
 scadenzario con incassi (anche parziali) e pagamenti ai fornitori; promemoria (IVA, F24, contratti, scadenze personali);
-magazzino con giacenze e scarico da bolla; ferie/permessi con saldo; logo e colore aziendale sui documenti stampati;
+magazzino con giacenze e scarico da bolla; ferie/permessi con saldo; logo (caricabile al primo avvio o in Impostazioni) e colore aziendale su tutti i documenti stampati;
 esportazione CSV/Excel (acquisti, fatture, registri IVA, rubrica…); ricerca globale nei dati; annulla/ripeti
 (ultime 30 operazioni); **accessi condivisi** (collaboratore o commercialista in sola lettura o con modifica) e
 **registro delle modifiche** (chi, cosa, quando).
